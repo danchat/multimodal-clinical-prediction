@@ -1,0 +1,52 @@
+# Ignore all files by default
+*
+
+# Allow directory traversal
+!*/
+
+# Approved source code extensions
+!*.py
+!*.sh
+!*.sbatch
+!*.slurm
+
+# Approved documentation and environment files
+!README.md
+!.gitignore
+!/environment.yml
+!/requirements.txt
+!/requirements-frozen.txt
+
+# Never track research data or generated artifacts
+data/
+data_raw/
+derived/
+datasets/
+embedding_cache/
+outputs/
+results/
+logs/
+checkpoints/
+artifacts/
+
+# Local environments
+.conda-env/
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Local settings and credentials
+.git/
+.env
+.env.*
+.ssh/
+.vscode/
+.idea/
+credentials/
+secrets/

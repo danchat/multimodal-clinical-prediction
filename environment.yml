@@ -1,0 +1,21 @@
+name: multimodal-clinical-prediction
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - pandas
+  - pyarrow
+  - scipy
+  - scikit-learn
+  - joblib
+  - matplotlib
+  - pillow
+  - tqdm
+  - pip:
+      - xgboost==3.2.0
+      - shap==0.51.0
+      - plotly==7.2.0
