@@ -13,17 +13,16 @@ to evaluate whether combining complementary clinical data sources
 improves predictive performance relative to individual modalities.
 
 The project also incorporates explainable artificial intelligence
-(XAI) methods to investigate the contributions of imaging and
+methods to investigate the contributions of imaging and
 structured clinical features to model predictions.
 
 ## Prediction Tasks
 
-The project investigates three clinical prediction tasks:
+The project investigates clinical prediction tasks:
 
 | Task | Category | Outcome |
 |---|---|---|
 | Pneumonia | Diagnosis | Binary classification |
-| Pneumothorax | Diagnosis | Binary classification |
 | 48-hour mortality | Prognosis | Binary classification |
 
 ## Model Architectures
@@ -124,7 +123,7 @@ cluster.
 The repository retains multiple experimental pipelines:
 
 - Initial pneumonia experiments in `scripts/` and `jobs/`.
-- Pneumonia and pneumothorax experiments in `Sam-Scripts/`.
+- Pneumonia experiments in `Sam-Scripts/`.
 - Mortality experiments in `Sam-Scripts/mortality/`.
 
 Both V1 and V2 implementations are retained to document the
