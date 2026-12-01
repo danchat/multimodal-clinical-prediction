@@ -337,7 +337,8 @@ def main():
     parser.add_argument('--evaluation-dir',type=Path,required=True)
     parser.add_argument('--output-dir',type=Path,required=True)
     parser.add_argument('--backend',choices=('matplotlib','plotly','both'),default='both')
-    parser.add_argument('--dpi',type=int,default=300)
+    parser.add_argument('--dpi',type=int,default=300,
+                       help='Stands for dots per inch. Controls resolution of figures saved by Matplotlib.')
     parser.add_argument('--calibration-bins',type=int,default=10)
     parser.add_argument('--selected-model-pneumonia',choices=MODELS,default=None,
                         help='Model selected using development data; enables threshold figures for pneumonia')
