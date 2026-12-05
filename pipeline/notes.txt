@@ -1,4 +1,4 @@
-CURRENT STRUCTURE
+CURRENT STRUCTURE:
 ├── README.md
 ├── .gitignore
 ├── environment.yml
@@ -19,4 +19,36 @@ CURRENT STRUCTURE
         └── jobs/
             └── Mortality SLURM jobs
 
-PROPOSED RESTRUCTURE
+PROPOSED RESTRUCTURE:
+Final, reorganized scripts in /pipeline. Pipeline is same for diagnoses and mortality, except for which dataset builder you use. So place all thirteen original scripts from 11/27/2026 into v1. 
+Then we can use v2 to track the next experimental change such as adding EHR features. Then we have v3, v4, etc. as experiment progresses. 
+Consider a file in each version folder or in /pipeline which provides a concise summary of changes to the pipeline to help us and potentially future researchers. 
+Use SLURM files, summary.json's, and/or something else?
+
+├── README.md
+├── .gitignore
+├── environment.yml
+├── requirements-frozen.txt
+├── scripts/ *TBD Were these the scripts used to submit our visual mini-deliverable? Then we may not need them if not used for anything else
+│   └── Initial pneumonia experiment scripts 
+├── jobs/ *Need to determine if/where to move SLURM files
+│   └── Initial pneumonia SLURM jobs
+│   └──  Mortality SLURM jobs
+└── pipeline/
+    ├──v1/
+    │   └──build_ehr_features.py
+    │   └──build_diagnosis_dataset.py *Currently named build_multimodal_dataset.py. Can we rename build_diagnosis_dataset.py w/o significant impact?
+    │   └──build_mortality_dataset.py
+    │   └──train_image_only.py
+    │   └──train_ehr_only.py
+    │   └──late_fusion.py
+    │   └──early_fusion.py
+    │   └──train_tri_branch.py
+    │   └──evaluate_on_test_set.py
+    │   └──plot_model_evaluation.py
+    │   └──interpretability_utils.py (Shared module for shap & gradcam. Not run independently.)
+    │   └──generate_shap.py
+    │   └──generate_gradcam.py
+    ├──v2/
+    │   └── Same files as v1. Could include "v2" in name.
+    │   └── Additional scripts added as needed.
