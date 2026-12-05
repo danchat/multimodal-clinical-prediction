@@ -1,0 +1,22 @@
+CURRENT STRUCTURE
+├── README.md
+├── .gitignore
+├── environment.yml
+├── requirements-frozen.txt
+├── scripts/
+│   └── Initial pneumonia experiment scripts
+├── jobs/
+│   └── Initial pneumonia SLURM jobs
+└── Sam-Scripts/
+    ├── Diagnostic model scripts (V1 and V2)
+    ├── jobs/
+    │   └── Diagnostic model SLURM jobs
+    └── mortality/
+        ├── v1/
+        │   └── Original mortality experiments
+        ├── v2/
+        │   └── Expanded mortality experiments
+        └── jobs/
+            └── Mortality SLURM jobs
+
+PROPOSED RESTRUCTURE
