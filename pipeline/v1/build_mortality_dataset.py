@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build independent 48-hour mortality study/image manifests and patient-disjoint CV.
 
-Requires the updated EHR builder and build_multimodal_dataset.py alongside this script.
+Requires the updated EHR builder and build_diagnosis_dataset.py alongside this script.
 No CheXpert labels are used. Official test is held out; train/validate are pooled.
 
 Example usage:
@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import StratifiedGroupKFold
-from build_multimodal_dataset import KEYS, EHR_FEATURES, require, unique, read_official_splits, outcome_summary, coverage_tables
+from build_diagnosis_dataset import KEYS, EHR_FEATURES, require, unique, read_official_splits, outcome_summary, coverage_tables
 
 OUTCOME = 'mortality_48h'
 
