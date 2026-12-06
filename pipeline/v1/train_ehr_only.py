@@ -2,7 +2,7 @@
 """Train Milestone-II-style XGBoost EHR baseline on shared patient CV folds.
 
 Input: multimodal_{pneumonia|pneumothorax}_studies.parquet created by
-build_multimodal_dataset.py. The official test split is never used here.
+build_diagnosis_dataset.py. The official test split is never used here.
 
 Examples:
     python train_ehr_only.py --data-dir derived/multimodal --outcome pneumonia \
