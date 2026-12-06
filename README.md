@@ -114,6 +114,8 @@ The general experimental workflow consists of:
 7. Evaluate predictive performance.
 8. Generate model interpretation and explainability outputs.
 
+![Pipeline](visuals/pipeline.png)
+
 The repository includes Python scripts for these stages and
 SLURM job scripts for execution on a high-performance computing
 cluster.
