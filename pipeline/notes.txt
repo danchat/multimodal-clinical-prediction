@@ -22,8 +22,7 @@ CURRENT STRUCTURE:
 PROPOSED RESTRUCTURE:
 Final, reorganized scripts in /pipeline. Pipeline is same for diagnoses and mortality, except for which dataset builder you use. So place all thirteen original scripts from 11/27/2026 into v1. 
 Then we can use v2 to track the next experimental change such as adding EHR features. Then we have v3, v4, etc. as experiment progresses. 
-Consider a file in each version folder or in /pipeline which provides a concise summary of changes to the pipeline to help us and potentially future researchers. 
-Use SLURM files, summary.json's, section in README, and/or something else?
+Use Version History section of README to track experiment changes.
 
 ├── README.md
 ├── .gitignore
