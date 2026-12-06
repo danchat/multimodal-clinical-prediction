@@ -253,9 +253,10 @@ validated or intended for clinical decision-making.
 
 **Version 1** Uploaded on 12/5/2026 `pipeline/v1`
 
-- Initial pipeline submission, with 43 initial EHR features, and three outcomes (pneumonia, pneumothorax, and 48 hour mortality)
+- Initial pipeline submission, with 43 initial EHR features, and three outcomes (pneumonia, pneumothorax, and 48 hour mortality).
 
-**Version 2** Uploaded on TBD `pipeline/v2`
+**Version 2** Uploaded on 12/6/2026 `pipeline/v2`
+- Expanded EHR features from 43 to 176. Includes lab measurement summaries and ICU vital signs.
 
 ## Project Status
 
