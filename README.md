@@ -249,6 +249,14 @@ computing and storage environments.
 The models are developed for academic research and are not
 validated or intended for clinical decision-making.
 
+## Version History
+
+**Version 1** Uploaded on 12/5/2026 `pipeline/v1`
+
+- Initial pipeline submission, with 43 initial EHR features, and three outcomes (pneumonia, pneumothorax, and 48 hour mortality)
+
+**Version 2** Uploaded on TBD `pipeline/v2`
+
 ## Project Status
 
 This project is under active development as part of the
