@@ -1,0 +1,451 @@
+outcome,model,cohort,race_group,primary,eligible,status,n_studies,n_patients,positive_patients,negative_patients,positive_studies,negative_studies,prevalence,inconsistent_race_patients,metric,estimate,ci_lower,ci_upper,valid_bootstraps
+pneumonia,image_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,auroc,0.7874772429204548,0.7796173891341934,0.7956411887381203,1000
+pneumonia,image_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,auprc,0.7555097255562349,0.7417831241612296,0.7693920583727756,1000
+pneumonia,image_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,sensitivity,0.7519453708114976,0.7395415512573745,0.7647814782855905,1000
+pneumonia,image_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,specificity,0.687881666440494,0.6766720374972736,0.6991530452383525,1000
+pneumonia,image_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,precision,0.6730632551528074,0.6606782352351177,0.6847522414859208,1000
+pneumonia,image_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,recall,0.7519453708114976,0.7395415512573745,0.7647814782855905,1000
+pneumonia,image_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,accuracy,0.7174008488218937,0.7093464312941093,0.7254962469465396,1000
+pneumonia,image_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,f1,0.7103210321032103,0.6989855303830004,0.7205394245097934,1000
+pneumonia,image_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,fpr,0.312118333559506,0.30084695476164747,0.32332796250272644,1000
+pneumonia,image_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,positive_prediction_rate,0.5147812088394556,0.5036115166858546,0.5251239047926625,1000
+pneumonia,image_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,auroc,0.7825884200967037,0.7627895558567239,0.8017884353575763,1000
+pneumonia,image_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,auprc,0.7515909429873238,0.7209614219011291,0.780714331937795,1000
+pneumonia,image_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,sensitivity,0.7439613526570048,0.7157972027427955,0.7703166328924914,1000
+pneumonia,image_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,specificity,0.6931742876076872,0.667332002661344,0.7206204357480381,1000
+pneumonia,image_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,precision,0.6661860129776496,0.6362785656384778,0.6950635057065991,1000
+pneumonia,image_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,recall,0.7439613526570048,0.7157972027427955,0.7703166328924914,1000
+pneumonia,image_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,accuracy,0.7161032351872046,0.6978097020626433,0.7339746924540298,1000
+pneumonia,image_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,f1,0.702928870292887,0.6779118643632723,0.7271436302285605,1000
+pneumonia,image_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,fpr,0.30682571239231277,0.27937956425196186,0.33266799733865604,1000
+pneumonia,image_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,positive_prediction_rate,0.5041802980734278,0.47957241904659137,0.527044619080233,1000
+pneumonia,image_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,auroc,0.7701822916666666,0.728801602353233,0.8073207065794074,1000
+pneumonia,image_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,auprc,0.6978375905745591,0.6315412619259322,0.7628237724912421,1000
+pneumonia,image_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,sensitivity,0.7466666666666667,0.6834418344287106,0.8025298868285425,1000
+pneumonia,image_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,specificity,0.6927083333333334,0.6387161879583576,0.7419376286890872,1000
+pneumonia,image_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,precision,0.6549707602339181,0.5934668191181408,0.7084627384788502,1000
+pneumonia,image_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,recall,0.7466666666666667,0.6834418344287106,0.8025298868285425,1000
+pneumonia,image_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,accuracy,0.716374269005848,0.6764645612343299,0.7497059756742463,1000
+pneumonia,image_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,f1,0.6978193146417445,0.6442368310155921,0.7435722168048388,1000
+pneumonia,image_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,fpr,0.3072916666666667,0.2580623713109128,0.3612838120416424,1000
+pneumonia,image_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,positive_prediction_rate,0.5,0.44769947582993597,0.5475956796311147,1000
+pneumonia,image_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,auroc,0.7898147375061461,0.7584489411901417,0.8186431163642339,1000
+pneumonia,image_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,auprc,0.7547649559358345,0.6990206317132095,0.8024270177117925,1000
+pneumonia,image_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,sensitivity,0.687192118226601,0.6280788177339901,0.7365045568824639,1000
+pneumonia,image_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,specificity,0.7457627118644068,0.7067182424130212,0.7866967550541474,1000
+pneumonia,image_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,precision,0.6739130434782609,0.6236174317372378,0.723454931888237,1000
+pneumonia,image_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,recall,0.687192118226601,0.6280788177339901,0.7365045568824639,1000
+pneumonia,image_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,accuracy,0.7203842049092849,0.6911305765008255,0.7497468847352025,1000
+pneumonia,image_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,f1,0.6804878048780488,0.6325224071702945,0.7208751975615263,1000
+pneumonia,image_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,fpr,0.2542372881355932,0.2133032449458526,0.29328175758697883,1000
+pneumonia,image_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,positive_prediction_rate,0.4418356456776948,0.39688527989798256,0.48474616626311545,1000
+pneumonia,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,auroc,,,,0
+pneumonia,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,auprc,,,,0
+pneumonia,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,sensitivity,,,,0
+pneumonia,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,specificity,,,,0
+pneumonia,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,precision,,,,0
+pneumonia,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,recall,,,,0
+pneumonia,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,accuracy,,,,0
+pneumonia,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,f1,,,,0
+pneumonia,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,fpr,,,,0
+pneumonia,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,positive_prediction_rate,,,,0
+pneumonia,image_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,auroc,,,,0
+pneumonia,image_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,auprc,,,,0
+pneumonia,image_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,sensitivity,,,,0
+pneumonia,image_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,specificity,,,,0
+pneumonia,image_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,precision,,,,0
+pneumonia,image_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,recall,,,,0
+pneumonia,image_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,accuracy,,,,0
+pneumonia,image_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,f1,,,,0
+pneumonia,image_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,fpr,,,,0
+pneumonia,image_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,positive_prediction_rate,,,,0
+pneumonia,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,auroc,,,,0
+pneumonia,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,auprc,,,,0
+pneumonia,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,sensitivity,,,,0
+pneumonia,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,specificity,,,,0
+pneumonia,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,precision,,,,0
+pneumonia,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,recall,,,,0
+pneumonia,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,accuracy,,,,0
+pneumonia,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,f1,,,,0
+pneumonia,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,fpr,,,,0
+pneumonia,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,positive_prediction_rate,,,,0
+pneumonia,image_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,auroc,,,,0
+pneumonia,image_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,auprc,,,,0
+pneumonia,image_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,sensitivity,,,,0
+pneumonia,image_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,specificity,,,,0
+pneumonia,image_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,precision,,,,0
+pneumonia,image_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,recall,,,,0
+pneumonia,image_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,accuracy,,,,0
+pneumonia,image_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,f1,,,,0
+pneumonia,image_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,fpr,,,,0
+pneumonia,image_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,positive_prediction_rate,,,,0
+pneumonia,image_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,auroc,,,,0
+pneumonia,image_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,auprc,,,,0
+pneumonia,image_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,sensitivity,,,,0
+pneumonia,image_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,specificity,,,,0
+pneumonia,image_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,precision,,,,0
+pneumonia,image_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,recall,,,,0
+pneumonia,image_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,accuracy,,,,0
+pneumonia,image_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,f1,,,,0
+pneumonia,image_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,fpr,,,,0
+pneumonia,image_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,positive_prediction_rate,,,,0
+pneumonia,ehr_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,auroc,0.6612159044646491,0.6510724378159458,0.6714595147435962,1000
+pneumonia,ehr_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,auprc,0.629451174599821,0.612922929895493,0.6452840777760768,1000
+pneumonia,ehr_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,sensitivity,0.49880895664602193,0.48415574913770365,0.5140204754711754,1000
+pneumonia,ehr_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,specificity,0.7402632650291763,0.7291084978686511,0.7526321641654534,1000
+pneumonia,ehr_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,precision,0.6213649851632047,0.6042688970552279,0.637318133310409,1000
+pneumonia,ehr_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,recall,0.49880895664602193,0.48415574913770365,0.5140204754711754,1000
+pneumonia,ehr_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,accuracy,0.629006292989902,0.620580272881933,0.6375831750703371,1000
+pneumonia,ehr_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,f1,0.5533826638477801,0.5387852277258129,0.5666293967926046,1000
+pneumonia,ehr_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,fpr,0.2597367349708237,0.24736783583454663,0.27089150213134894,1000
+pneumonia,ehr_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,positive_prediction_rate,0.3698960924923167,0.35937865936714747,0.3805419719447897,1000
+pneumonia,ehr_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,auroc,0.6701521947221663,0.6470885761234296,0.6917709573122444,1000
+pneumonia,ehr_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,auprc,0.6302583151474285,0.5929947166643738,0.6683293242398811,1000
+pneumonia,ehr_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,sensitivity,0.4830917874396135,0.4479153664932219,0.5176632194800631,1000
+pneumonia,ehr_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,specificity,0.7534791252485089,0.7275728049944492,0.7811887905222921,1000
+pneumonia,ehr_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,precision,0.6172839506172839,0.5814689898224696,0.6571487542385375,1000
+pneumonia,ehr_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,recall,0.4830917874396135,0.4479153664932219,0.5176632194800631,1000
+pneumonia,ehr_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,accuracy,0.6314067611777535,0.6115665142794122,0.6499669704599931,1000
+pneumonia,ehr_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,f1,0.5420054200542005,0.5124584505989483,0.5726124317480459,1000
+pneumonia,ehr_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,fpr,0.24652087475149106,0.21881120947770788,0.27242719500555074,1000
+pneumonia,ehr_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,positive_prediction_rate,0.3533260632497274,0.32943497834511054,0.3786789198651118,1000
+pneumonia,ehr_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,auroc,0.6889105902777779,0.6456152426161027,0.7301267545589442,1000
+pneumonia,ehr_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,auprc,0.6459993807961684,0.5751957762369606,0.710143451993757,1000
+pneumonia,ehr_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,sensitivity,0.47333333333333333,0.39534712217877477,0.5389908594001195,1000
+pneumonia,ehr_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,specificity,0.765625,0.7169764032723317,0.8164575047871556,1000
+pneumonia,ehr_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,precision,0.6120689655172413,0.5352450980392157,0.6783244206773619,1000
+pneumonia,ehr_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,recall,0.47333333333333333,0.39534712217877477,0.5389908594001195,1000
+pneumonia,ehr_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,accuracy,0.6374269005847953,0.6015486649440138,0.6760014084507042,1000
+pneumonia,ehr_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,f1,0.5338345864661654,0.4628200700892743,0.5946070303432267,1000
+pneumonia,ehr_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,fpr,0.234375,0.1835424952128443,0.2830235967276682,1000
+pneumonia,ehr_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,positive_prediction_rate,0.3391812865497076,0.28499709302325577,0.38961087061087063,1000
+pneumonia,ehr_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,auroc,0.682741458165187,0.645328030299946,0.7195033376871115,1000
+pneumonia,ehr_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,auprc,0.6310370644514071,0.5715771860410122,0.6950331705088354,1000
+pneumonia,ehr_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,sensitivity,0.4482758620689655,0.3916194109007833,0.5034646051129817,1000
+pneumonia,ehr_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,specificity,0.8267419962335216,0.7889258413086359,0.8645580655246218,1000
+pneumonia,ehr_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,precision,0.6642335766423357,0.5977718839688397,0.7297517926089354,1000
+pneumonia,ehr_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,recall,0.4482758620689655,0.3916194109007833,0.5034646051129817,1000
+pneumonia,ehr_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,accuracy,0.6627534685165422,0.6316902568433165,0.6952743461737414,1000
+pneumonia,ehr_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,f1,0.5352941176470588,0.47712268393595975,0.585499316005472,1000
+pneumonia,ehr_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,fpr,0.17325800376647835,0.13544193447537817,0.2110741586913641,1000
+pneumonia,ehr_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,positive_prediction_rate,0.29242262540021347,0.2526154503509448,0.33129265182325773,1000
+pneumonia,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,auroc,,,,0
+pneumonia,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,auprc,,,,0
+pneumonia,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,sensitivity,,,,0
+pneumonia,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,specificity,,,,0
+pneumonia,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,precision,,,,0
+pneumonia,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,recall,,,,0
+pneumonia,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,accuracy,,,,0
+pneumonia,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,f1,,,,0
+pneumonia,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,fpr,,,,0
+pneumonia,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,positive_prediction_rate,,,,0
+pneumonia,ehr_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,auroc,,,,0
+pneumonia,ehr_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,auprc,,,,0
+pneumonia,ehr_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,sensitivity,,,,0
+pneumonia,ehr_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,specificity,,,,0
+pneumonia,ehr_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,precision,,,,0
+pneumonia,ehr_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,recall,,,,0
+pneumonia,ehr_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,accuracy,,,,0
+pneumonia,ehr_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,f1,,,,0
+pneumonia,ehr_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,fpr,,,,0
+pneumonia,ehr_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,positive_prediction_rate,,,,0
+pneumonia,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,auroc,,,,0
+pneumonia,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,auprc,,,,0
+pneumonia,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,sensitivity,,,,0
+pneumonia,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,specificity,,,,0
+pneumonia,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,precision,,,,0
+pneumonia,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,recall,,,,0
+pneumonia,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,accuracy,,,,0
+pneumonia,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,f1,,,,0
+pneumonia,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,fpr,,,,0
+pneumonia,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,positive_prediction_rate,,,,0
+pneumonia,ehr_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,auroc,,,,0
+pneumonia,ehr_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,auprc,,,,0
+pneumonia,ehr_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,sensitivity,,,,0
+pneumonia,ehr_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,specificity,,,,0
+pneumonia,ehr_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,precision,,,,0
+pneumonia,ehr_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,recall,,,,0
+pneumonia,ehr_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,accuracy,,,,0
+pneumonia,ehr_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,f1,,,,0
+pneumonia,ehr_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,fpr,,,,0
+pneumonia,ehr_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,positive_prediction_rate,,,,0
+pneumonia,ehr_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,auroc,,,,0
+pneumonia,ehr_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,auprc,,,,0
+pneumonia,ehr_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,sensitivity,,,,0
+pneumonia,ehr_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,specificity,,,,0
+pneumonia,ehr_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,precision,,,,0
+pneumonia,ehr_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,recall,,,,0
+pneumonia,ehr_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,accuracy,,,,0
+pneumonia,ehr_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,f1,,,,0
+pneumonia,ehr_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,fpr,,,,0
+pneumonia,ehr_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,positive_prediction_rate,,,,0
+pneumonia,early_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,auroc,0.7754941625783713,0.7670838980216659,0.7842674560630442,1000
+pneumonia,early_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,auprc,0.7432296737705358,0.7290075832355305,0.7573062375976838,1000
+pneumonia,early_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,sensitivity,0.6941400666984279,0.680069056484005,0.707202951781884,1000
+pneumonia,early_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,specificity,0.739856154159316,0.7293224982453895,0.750033768794812,1000
+pneumonia,early_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,precision,0.6951335877862596,0.6822480546853831,0.70797608424745,1000
+pneumonia,early_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,recall,0.6941400666984279,0.680069056484005,0.707202951781884,1000
+pneumonia,early_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,accuracy,0.7187911605444168,0.7111783058302362,0.726840611331807,1000
+pneumonia,early_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,f1,0.6946364719904649,0.6832403692649914,0.7054198301654441,1000
+pneumonia,early_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,fpr,0.26014384584068395,0.24996623120518802,0.2706775017546105,1000
+pneumonia,early_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,positive_prediction_rate,0.4601200058539441,0.449395976138702,0.471105843297005,1000
+pneumonia,early_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,auroc,0.7709830656426443,0.7510308759836272,0.7909673947244832,1000
+pneumonia,early_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,auprc,0.7352794632486401,0.7030432109311618,0.7670233826222471,1000
+pneumonia,early_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,sensitivity,0.6876006441223832,0.6585805191532258,0.7159390897468155,1000
+pneumonia,early_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,specificity,0.7468522200132538,0.7216513749134588,0.7702713510055161,1000
+pneumonia,early_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,precision,0.6909385113268608,0.6585528534605286,0.7203701450208179,1000
+pneumonia,early_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,recall,0.6876006441223832,0.6585805191532258,0.7159390897468155,1000
+pneumonia,early_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,accuracy,0.7201017811704835,0.7023713527424005,0.7374942561333726,1000
+pneumonia,early_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,f1,0.6892655367231638,0.6630215036572205,0.7137419371130896,1000
+pneumonia,early_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,fpr,0.2531477799867462,0.22972864899448395,0.27834862508654123,1000
+pneumonia,early_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,positive_prediction_rate,0.44929116684841874,0.4249525138155139,0.4733416950294587,1000
+pneumonia,early_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,auroc,0.7584201388888888,0.7184959989905337,0.7959379839490565,1000
+pneumonia,early_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,auprc,0.6811402887509654,0.616979601359796,0.7428518272479,1000
+pneumonia,early_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,sensitivity,0.6866666666666666,0.6170098551102989,0.744829345531316,1000
+pneumonia,early_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,specificity,0.7317708333333334,0.6816787356529925,0.7834651549254297,1000
+pneumonia,early_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,precision,0.6666666666666666,0.6033938126714331,0.7278209595282766,1000
+pneumonia,early_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,recall,0.6866666666666666,0.6170098551102989,0.744829345531316,1000
+pneumonia,early_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,accuracy,0.7119883040935673,0.6768600577609926,0.7507300637061621,1000
+pneumonia,early_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,f1,0.6765188834154351,0.6203174213805622,0.7231857974436006,1000
+pneumonia,early_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,fpr,0.2682291666666667,0.21653484507457035,0.3183212643470075,1000
+pneumonia,early_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,positive_prediction_rate,0.4517543859649123,0.3994514692531108,0.49937258687258684,1000
+pneumonia,early_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,auroc,0.774577198890466,0.7419332132969677,0.8067060007205729,1000
+pneumonia,early_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,auprc,0.750507696387512,0.6978711123609224,0.7988652454337034,1000
+pneumonia,early_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,sensitivity,0.6527093596059114,0.5984037176693239,0.7055840651129472,1000
+pneumonia,early_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,specificity,0.7966101694915254,0.759241656104774,0.8333333333333334,1000
+pneumonia,early_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,precision,0.710455764075067,0.6578137299334493,0.760762742358818,1000
+pneumonia,early_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,recall,0.6527093596059114,0.5984037176693239,0.7055840651129472,1000
+pneumonia,early_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,accuracy,0.7342582710779082,0.7051652005668708,0.7622917544834457,1000
+pneumonia,early_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,f1,0.6803594351732991,0.6312374753613667,0.7209435064245513,1000
+pneumonia,early_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,fpr,0.2033898305084746,0.16666666666666666,0.240758343895226,1000
+pneumonia,early_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,positive_prediction_rate,0.39807897545357523,0.3552377497488559,0.4419970227582379,1000
+pneumonia,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,auroc,,,,0
+pneumonia,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,auprc,,,,0
+pneumonia,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,sensitivity,,,,0
+pneumonia,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,specificity,,,,0
+pneumonia,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,precision,,,,0
+pneumonia,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,recall,,,,0
+pneumonia,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,accuracy,,,,0
+pneumonia,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,f1,,,,0
+pneumonia,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,fpr,,,,0
+pneumonia,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,positive_prediction_rate,,,,0
+pneumonia,early_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,auroc,,,,0
+pneumonia,early_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,auprc,,,,0
+pneumonia,early_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,sensitivity,,,,0
+pneumonia,early_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,specificity,,,,0
+pneumonia,early_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,precision,,,,0
+pneumonia,early_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,recall,,,,0
+pneumonia,early_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,accuracy,,,,0
+pneumonia,early_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,f1,,,,0
+pneumonia,early_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,fpr,,,,0
+pneumonia,early_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,positive_prediction_rate,,,,0
+pneumonia,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,auroc,,,,0
+pneumonia,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,auprc,,,,0
+pneumonia,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,sensitivity,,,,0
+pneumonia,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,specificity,,,,0
+pneumonia,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,precision,,,,0
+pneumonia,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,recall,,,,0
+pneumonia,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,accuracy,,,,0
+pneumonia,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,f1,,,,0
+pneumonia,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,fpr,,,,0
+pneumonia,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,positive_prediction_rate,,,,0
+pneumonia,early_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,auroc,,,,0
+pneumonia,early_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,auprc,,,,0
+pneumonia,early_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,sensitivity,,,,0
+pneumonia,early_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,specificity,,,,0
+pneumonia,early_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,precision,,,,0
+pneumonia,early_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,recall,,,,0
+pneumonia,early_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,accuracy,,,,0
+pneumonia,early_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,f1,,,,0
+pneumonia,early_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,fpr,,,,0
+pneumonia,early_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,positive_prediction_rate,,,,0
+pneumonia,early_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,auroc,,,,0
+pneumonia,early_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,auprc,,,,0
+pneumonia,early_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,sensitivity,,,,0
+pneumonia,early_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,specificity,,,,0
+pneumonia,early_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,precision,,,,0
+pneumonia,early_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,recall,,,,0
+pneumonia,early_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,accuracy,,,,0
+pneumonia,early_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,f1,,,,0
+pneumonia,early_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,fpr,,,,0
+pneumonia,early_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,positive_prediction_rate,,,,0
+pneumonia,late_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,auroc,0.7810966835409392,0.77306477386934,0.7890656109595364,1000
+pneumonia,late_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,auprc,0.7441529338224797,0.7292053707281746,0.7579962275943491,1000
+pneumonia,late_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,sensitivity,0.6869938065745593,0.6733243576282146,0.7001474399108959,1000
+pneumonia,late_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,specificity,0.7436558556113448,0.7326899814367008,0.7550185252787261,1000
+pneumonia,late_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,precision,0.6960579243765085,0.6824841502821138,0.7087042211303036,1000
+pneumonia,late_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,recall,0.6869938065745593,0.6733243576282146,0.7001474399108959,1000
+pneumonia,late_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,accuracy,0.7175471974242646,0.7096468716872844,0.7251585025194577,1000
+pneumonia,late_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,f1,0.6914961636828645,0.6797483172792524,0.7025400435557954,1000
+pneumonia,late_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,fpr,0.25634414438865516,0.2449814747212738,0.2673100185632993,1000
+pneumonia,late_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,positive_prediction_rate,0.45477828186740815,0.4427741271818376,0.4656341793282985,1000
+pneumonia,late_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,auroc,0.781021333085758,0.7618502149939923,0.8006383292232221,1000
+pneumonia,late_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,auprc,0.7464611157678882,0.714039103891963,0.7774110118699094,1000
+pneumonia,late_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,sensitivity,0.6618357487922706,0.6287310506168745,0.6926575300028448,1000
+pneumonia,late_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,specificity,0.7627567925778661,0.7345452292595971,0.7891483984057766,1000
+pneumonia,late_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,precision,0.6966101694915254,0.6622248258743331,0.7291943796021353,1000
+pneumonia,late_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,recall,0.6618357487922706,0.6287310506168745,0.6926575300028448,1000
+pneumonia,late_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,accuracy,0.7171937477280989,0.698178488064486,0.7356139815449784,1000
+pneumonia,late_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,f1,0.6787778695293146,0.6497495315056522,0.7039005049514658,1000
+pneumonia,late_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,fpr,0.23724320742213387,0.2108516015942235,0.2654547707404029,1000
+pneumonia,late_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,positive_prediction_rate,0.42893493275172667,0.40519819408173946,0.45385058039986476,1000
+pneumonia,late_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,auroc,0.7800607638888889,0.7403891125623344,0.8173438447757604,1000
+pneumonia,late_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,auprc,0.719015156945246,0.6499669623483987,0.781677430389761,1000
+pneumonia,late_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,sensitivity,0.6633333333333333,0.5978991949010399,0.7228570419051656,1000
+pneumonia,late_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,specificity,0.7578125,0.702234870885078,0.8097793791009125,1000
+pneumonia,late_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,precision,0.6815068493150684,0.6173285198555957,0.7427587262706674,1000
+pneumonia,late_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,recall,0.6633333333333333,0.5978991949010399,0.7228570419051656,1000
+pneumonia,late_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,accuracy,0.716374269005848,0.6787252882404836,0.7518518744582932,1000
+pneumonia,late_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,f1,0.6722972972972973,0.6175352800213012,0.7206709974209509,1000
+pneumonia,late_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,fpr,0.2421875,0.1902206208990875,0.29776512911492214,1000
+pneumonia,late_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,positive_prediction_rate,0.4269005847953216,0.37345284521305916,0.4757460166719426,1000
+pneumonia,late_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,auroc,0.7963782434851985,0.7642361099367824,0.8260869209841981,1000
+pneumonia,late_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,auprc,0.7550768111984635,0.705363616224819,0.8028601670998106,1000
+pneumonia,late_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,sensitivity,0.6108374384236454,0.5478719015518573,0.6650961946152215,1000
+pneumonia,late_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,specificity,0.8210922787193974,0.7872717601547389,0.8548458338082754,1000
+pneumonia,late_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,precision,0.7230320699708455,0.6712887446726076,0.7730081583760946,1000
+pneumonia,late_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,recall,0.6108374384236454,0.5478719015518573,0.6650961946152215,1000
+pneumonia,late_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,accuracy,0.7299893276414088,0.7034342203898052,0.7581334997357956,1000
+pneumonia,late_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,f1,0.6622162883845126,0.610827546639761,0.7036592859833092,1000
+pneumonia,late_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,fpr,0.17890772128060264,0.1451541661917246,0.21272823984526112,1000
+pneumonia,late_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,positive_prediction_rate,0.3660618996798292,0.32085368007248044,0.40925654043423115,1000
+pneumonia,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,auroc,,,,0
+pneumonia,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,auprc,,,,0
+pneumonia,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,sensitivity,,,,0
+pneumonia,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,specificity,,,,0
+pneumonia,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,precision,,,,0
+pneumonia,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,recall,,,,0
+pneumonia,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,accuracy,,,,0
+pneumonia,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,f1,,,,0
+pneumonia,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,fpr,,,,0
+pneumonia,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,positive_prediction_rate,,,,0
+pneumonia,late_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,auroc,,,,0
+pneumonia,late_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,auprc,,,,0
+pneumonia,late_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,sensitivity,,,,0
+pneumonia,late_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,specificity,,,,0
+pneumonia,late_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,precision,,,,0
+pneumonia,late_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,recall,,,,0
+pneumonia,late_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,accuracy,,,,0
+pneumonia,late_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,f1,,,,0
+pneumonia,late_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,fpr,,,,0
+pneumonia,late_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,positive_prediction_rate,,,,0
+pneumonia,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,auroc,,,,0
+pneumonia,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,auprc,,,,0
+pneumonia,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,sensitivity,,,,0
+pneumonia,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,specificity,,,,0
+pneumonia,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,precision,,,,0
+pneumonia,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,recall,,,,0
+pneumonia,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,accuracy,,,,0
+pneumonia,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,f1,,,,0
+pneumonia,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,fpr,,,,0
+pneumonia,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,positive_prediction_rate,,,,0
+pneumonia,late_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,auroc,,,,0
+pneumonia,late_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,auprc,,,,0
+pneumonia,late_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,sensitivity,,,,0
+pneumonia,late_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,specificity,,,,0
+pneumonia,late_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,precision,,,,0
+pneumonia,late_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,recall,,,,0
+pneumonia,late_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,accuracy,,,,0
+pneumonia,late_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,f1,,,,0
+pneumonia,late_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,fpr,,,,0
+pneumonia,late_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,positive_prediction_rate,,,,0
+pneumonia,late_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,auroc,,,,0
+pneumonia,late_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,auprc,,,,0
+pneumonia,late_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,sensitivity,,,,0
+pneumonia,late_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,specificity,,,,0
+pneumonia,late_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,precision,,,,0
+pneumonia,late_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,recall,,,,0
+pneumonia,late_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,accuracy,,,,0
+pneumonia,late_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,f1,,,,0
+pneumonia,late_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,fpr,,,,0
+pneumonia,late_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,positive_prediction_rate,,,,0
+pneumonia,tri_branch,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,auroc,0.7865380389410566,0.7779604988408684,0.7945458184503931,1000
+pneumonia,tri_branch,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,auprc,0.7521079241147948,0.7375751337645946,0.7658177096033252,1000
+pneumonia,tri_branch,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,sensitivity,0.6982690169922185,0.6850875544228523,0.7108826634480132,1000
+pneumonia,tri_branch,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,specificity,0.7534265164879902,0.7432793375158189,0.7644034818839008,1000
+pneumonia,tri_branch,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,precision,0.7075957515288059,0.6947308563374381,0.7200877844886878,1000
+pneumonia,tri_branch,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,recall,0.6982690169922185,0.6850875544228523,0.7108826634480132,1000
+pneumonia,tri_branch,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,accuracy,0.7280111224937802,0.7203297652763001,0.7356261970856687,1000
+pneumonia,tri_branch,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,f1,0.7029014467268804,0.6913607072531552,0.7136974211515689,1000
+pneumonia,tri_branch,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,fpr,0.24657348351200978,0.23559651811609916,0.2567206624841811,1000
+pneumonia,tri_branch,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79,positive_prediction_rate,0.45470510756622273,0.4435063183423269,0.4655742544943247,1000
+pneumonia,tri_branch,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,auroc,0.7861579849939547,0.7659164044707848,0.8058227091800765,1000
+pneumonia,tri_branch,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,auprc,0.7541077219657738,0.7225536925600751,0.7857384348491516,1000
+pneumonia,tri_branch,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,sensitivity,0.6755233494363929,0.6446044609441023,0.7073035600270807,1000
+pneumonia,tri_branch,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,specificity,0.7620941020543406,0.7371610272209587,0.7869539377195675,1000
+pneumonia,tri_branch,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,precision,0.7003338898163606,0.6696550806382171,0.7311298727735369,1000
+pneumonia,tri_branch,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,recall,0.6755233494363929,0.6446044609441023,0.7073035600270807,1000
+pneumonia,tri_branch,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,accuracy,0.7230098146128681,0.7050994907619557,0.741284326380169,1000
+pneumonia,tri_branch,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,f1,0.6877049180327869,0.6616347539446267,0.7146186543110395,1000
+pneumonia,tri_branch,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,fpr,0.2379058979456594,0.2130460622804325,0.2628389727790412,1000
+pneumonia,tri_branch,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11,positive_prediction_rate,0.43547800799709196,0.4118475900426223,0.4600244466564402,1000
+pneumonia,tri_branch,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,auroc,0.761076388888889,0.7198532636472665,0.7991526714948004,1000
+pneumonia,tri_branch,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,auprc,0.6937023738675974,0.6257357268189331,0.7608936573804069,1000
+pneumonia,tri_branch,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,sensitivity,0.6666666666666666,0.5874042390194075,0.7331295547782963,1000
+pneumonia,tri_branch,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,specificity,0.734375,0.6824460469112019,0.7838630756578947,1000
+pneumonia,tri_branch,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,precision,0.6622516556291391,0.5986604409063074,0.7216165413533835,1000
+pneumonia,tri_branch,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,recall,0.6666666666666666,0.5874042390194075,0.7331295547782963,1000
+pneumonia,tri_branch,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,accuracy,0.7046783625730995,0.6639201949051984,0.740745899102445,1000
+pneumonia,tri_branch,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,f1,0.6644518272425249,0.6061397238107904,0.7119691102930963,1000
+pneumonia,tri_branch,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,fpr,0.265625,0.21613692434210527,0.317553953088798,1000
+pneumonia,tri_branch,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3,positive_prediction_rate,0.4415204678362573,0.38794250560795945,0.4895539452495974,1000
+pneumonia,tri_branch,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,auroc,0.79656378429026,0.7643775743033228,0.8258438950837089,1000
+pneumonia,tri_branch,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,auprc,0.7667827265745939,0.7165122318647836,0.8130146361821367,1000
+pneumonia,tri_branch,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,sensitivity,0.645320197044335,0.5886776047179798,0.6995571369282005,1000
+pneumonia,tri_branch,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,specificity,0.8267419962335216,0.7908843675625471,0.8629381269112639,1000
+pneumonia,tri_branch,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,precision,0.7401129943502824,0.6879581766917293,0.7905796580089695,1000
+pneumonia,tri_branch,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,recall,0.645320197044335,0.5886776047179798,0.6995571369282005,1000
+pneumonia,tri_branch,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,accuracy,0.7481323372465315,0.7204857765748164,0.7780212529747019,1000
+pneumonia,tri_branch,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,f1,0.6894736842105263,0.6401040516670347,0.7320860849056603,1000
+pneumonia,tri_branch,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,fpr,0.17325800376647835,0.13706187308873619,0.20911563243745282,1000
+pneumonia,tri_branch,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8,positive_prediction_rate,0.37780149413020275,0.33369805101447575,0.4237337044480409,1000
+pneumonia,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,auroc,,,,0
+pneumonia,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,auprc,,,,0
+pneumonia,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,sensitivity,,,,0
+pneumonia,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,specificity,,,,0
+pneumonia,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,precision,,,,0
+pneumonia,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,recall,,,,0
+pneumonia,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,accuracy,,,,0
+pneumonia,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,f1,,,,0
+pneumonia,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,fpr,,,,0
+pneumonia,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1,positive_prediction_rate,,,,0
+pneumonia,tri_branch,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,auroc,,,,0
+pneumonia,tri_branch,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,auprc,,,,0
+pneumonia,tri_branch,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,sensitivity,,,,0
+pneumonia,tri_branch,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,specificity,,,,0
+pneumonia,tri_branch,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,precision,,,,0
+pneumonia,tri_branch,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,recall,,,,0
+pneumonia,tri_branch,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,accuracy,,,,0
+pneumonia,tri_branch,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,f1,,,,0
+pneumonia,tri_branch,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,fpr,,,,0
+pneumonia,tri_branch,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2,positive_prediction_rate,,,,0
+pneumonia,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,auroc,,,,0
+pneumonia,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,auprc,,,,0
+pneumonia,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,sensitivity,,,,0
+pneumonia,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,specificity,,,,0
+pneumonia,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,precision,,,,0
+pneumonia,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,recall,,,,0
+pneumonia,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,accuracy,,,,0
+pneumonia,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,f1,,,,0
+pneumonia,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,fpr,,,,0
+pneumonia,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0,positive_prediction_rate,,,,0
+pneumonia,tri_branch,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,auroc,,,,0
+pneumonia,tri_branch,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,auprc,,,,0
+pneumonia,tri_branch,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,sensitivity,,,,0
+pneumonia,tri_branch,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,specificity,,,,0
+pneumonia,tri_branch,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,precision,,,,0
+pneumonia,tri_branch,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,recall,,,,0
+pneumonia,tri_branch,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,accuracy,,,,0
+pneumonia,tri_branch,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,f1,,,,0
+pneumonia,tri_branch,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,fpr,,,,0
+pneumonia,tri_branch,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64,positive_prediction_rate,,,,0
+pneumonia,tri_branch,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,auroc,,,,0
+pneumonia,tri_branch,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,auprc,,,,0
+pneumonia,tri_branch,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,sensitivity,,,,0
+pneumonia,tri_branch,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,specificity,,,,0
+pneumonia,tri_branch,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,precision,,,,0
+pneumonia,tri_branch,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,recall,,,,0
+pneumonia,tri_branch,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,accuracy,,,,0
+pneumonia,tri_branch,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,f1,,,,0
+pneumonia,tri_branch,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,fpr,,,,0
+pneumonia,tri_branch,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35,positive_prediction_rate,,,,0

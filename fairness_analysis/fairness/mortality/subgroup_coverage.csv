@@ -1,0 +1,46 @@
+outcome,model,cohort,race_group,primary,eligible,status,n_studies,n_patients,positive_patients,negative_patients,positive_studies,negative_studies,prevalence,inconsistent_race_patients
+mortality_48h,image_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314
+mortality_48h,image_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51
+mortality_48h,image_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9
+mortality_48h,image_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34
+mortality_48h,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5
+mortality_48h,image_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6
+mortality_48h,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4
+mortality_48h,image_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253
+mortality_48h,image_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139
+mortality_48h,ehr_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314
+mortality_48h,ehr_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51
+mortality_48h,ehr_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9
+mortality_48h,ehr_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34
+mortality_48h,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5
+mortality_48h,ehr_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6
+mortality_48h,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4
+mortality_48h,ehr_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253
+mortality_48h,ehr_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139
+mortality_48h,early_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314
+mortality_48h,early_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51
+mortality_48h,early_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9
+mortality_48h,early_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34
+mortality_48h,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5
+mortality_48h,early_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6
+mortality_48h,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4
+mortality_48h,early_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253
+mortality_48h,early_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139
+mortality_48h,late_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314
+mortality_48h,late_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51
+mortality_48h,late_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9
+mortality_48h,late_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34
+mortality_48h,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5
+mortality_48h,late_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6
+mortality_48h,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4
+mortality_48h,late_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253
+mortality_48h,late_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139
+mortality_48h,tri_branch,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314
+mortality_48h,tri_branch,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51
+mortality_48h,tri_branch,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9
+mortality_48h,tri_branch,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34
+mortality_48h,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5
+mortality_48h,tri_branch,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6
+mortality_48h,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4
+mortality_48h,tri_branch,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253
+mortality_48h,tri_branch,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139

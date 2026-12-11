@@ -1,0 +1,189 @@
+outcome,partition_type,partition,race_group,n_studies,n_patients,n_admissions,positive_studies,negative_studies,positive_patients,negative_patients,positive_admissions,negative_admissions,prevalence,inconsistent_race_patients
+pneumonia,overall,all,American Indian/Alaska Native,63,27,42,27,36,16,21,20,31,0.42857142857142855,1
+pneumonia,overall,all,Asian,697,384,504,310,387,193,265,221,331,0.4447632711621234,3
+pneumonia,overall,all,Black,2823,1599,2077,1282,1541,767,1108,925,1330,0.4541268154445625,13
+pneumonia,overall,all,Hispanic/Latino,946,538,696,411,535,246,386,293,463,0.43446088794926,8
+pneumonia,overall,all,Multiracial,8,6,7,2,6,2,4,2,5,0.25,2
+pneumonia,overall,all,Native Hawaiian/Pacific Islander,16,13,13,8,8,7,7,7,7,0.5,0
+pneumonia,overall,all,Other / unspecified,991,617,712,436,555,281,420,309,468,0.4399596367305752,68
+pneumonia,overall,all,Unknown / not reported,1222,695,711,631,591,388,444,395,452,0.516366612111293,35
+pneumonia,overall,all,White,13884,8172,10189,6426,7458,4041,5567,4666,6446,0.46283491789109765,81
+pneumonia,evaluation,oof,American Indian/Alaska Native,60,26,40,25,35,15,20,18,30,0.4166666666666667,1
+pneumonia,evaluation,oof,Asian,684,380,498,300,384,191,262,218,328,0.43859649122807015,3
+pneumonia,evaluation,oof,Black,2751,1571,2023,1242,1509,745,1093,891,1306,0.4514721919302072,11
+pneumonia,evaluation,oof,Hispanic/Latino,937,533,688,406,531,243,382,288,459,0.43329775880469584,8
+pneumonia,evaluation,oof,Multiracial,6,5,5,2,4,2,3,2,3,0.3333333333333333,2
+pneumonia,evaluation,oof,Native Hawaiian/Pacific Islander,16,13,13,8,8,7,7,7,7,0.5,0
+pneumonia,evaluation,oof,Other / unspecified,980,609,704,431,549,277,415,305,463,0.43979591836734694,64
+pneumonia,evaluation,oof,Unknown / not reported,1215,693,709,625,590,387,443,394,451,0.51440329218107,35
+pneumonia,evaluation,oof,White,13666,8067,10025,6297,7369,3974,5504,4566,6369,0.4607785745646129,79
+pneumonia,evaluation,test,American Indian/Alaska Native,3,1,2,2,1,1,1,2,1,0.6666666666666666,0
+pneumonia,evaluation,test,Asian,13,4,6,10,3,2,3,3,3,0.7692307692307693,0
+pneumonia,evaluation,test,Black,72,28,54,40,32,22,15,34,24,0.5555555555555556,2
+pneumonia,evaluation,test,Hispanic/Latino,9,5,8,5,4,3,4,5,4,0.5555555555555556,0
+pneumonia,evaluation,test,Multiracial,2,1,2,0,2,0,1,0,2,0.0,0
+pneumonia,evaluation,test,Other / unspecified,11,8,8,5,6,4,5,4,5,0.45454545454545453,4
+pneumonia,evaluation,test,Unknown / not reported,7,2,2,6,1,1,1,1,1,0.8571428571428571,0
+pneumonia,evaluation,test,White,218,105,164,129,89,67,63,100,77,0.591743119266055,2
+pneumonia,official_split,test,American Indian/Alaska Native,3,1,2,2,1,1,1,2,1,0.6666666666666666,0
+pneumonia,official_split,test,Asian,13,4,6,10,3,2,3,3,3,0.7692307692307693,0
+pneumonia,official_split,test,Black,72,28,54,40,32,22,15,34,24,0.5555555555555556,2
+pneumonia,official_split,test,Hispanic/Latino,9,5,8,5,4,3,4,5,4,0.5555555555555556,0
+pneumonia,official_split,test,Multiracial,2,1,2,0,2,0,1,0,2,0.0,0
+pneumonia,official_split,test,Other / unspecified,11,8,8,5,6,4,5,4,5,0.45454545454545453,4
+pneumonia,official_split,test,Unknown / not reported,7,2,2,6,1,1,1,1,1,0.8571428571428571,0
+pneumonia,official_split,test,White,218,105,164,129,89,67,63,100,77,0.591743119266055,2
+pneumonia,official_split,train,American Indian/Alaska Native,60,26,40,25,35,15,20,18,30,0.4166666666666667,1
+pneumonia,official_split,train,Asian,682,378,496,299,383,190,261,217,327,0.43841642228739003,3
+pneumonia,official_split,train,Black,2739,1561,2012,1237,1502,742,1086,887,1299,0.4516246805403432,11
+pneumonia,official_split,train,Hispanic/Latino,930,529,684,404,526,241,378,286,455,0.4344086021505376,8
+pneumonia,official_split,train,Multiracial,6,5,5,2,4,2,3,2,3,0.3333333333333333,2
+pneumonia,official_split,train,Native Hawaiian/Pacific Islander,16,13,13,8,8,7,7,7,7,0.5,0
+pneumonia,official_split,train,Other / unspecified,953,596,686,421,532,274,403,300,448,0.44176285414480587,62
+pneumonia,official_split,train,Unknown / not reported,1209,687,703,623,586,385,439,392,447,0.5153019023986766,35
+pneumonia,official_split,train,White,13563,8006,9948,6239,7324,3940,5468,4526,6329,0.4600014746000147,77
+pneumonia,official_split,validate,Asian,2,2,2,1,1,1,1,1,1,0.5,0
+pneumonia,official_split,validate,Black,12,10,11,5,7,3,7,4,7,0.4166666666666667,0
+pneumonia,official_split,validate,Hispanic/Latino,7,4,4,2,5,2,4,2,4,0.2857142857142857,0
+pneumonia,official_split,validate,Other / unspecified,27,13,18,10,17,3,12,5,15,0.37037037037037035,2
+pneumonia,official_split,validate,Unknown / not reported,6,6,6,2,4,2,4,2,4,0.3333333333333333,0
+pneumonia,official_split,validate,White,103,61,77,58,45,34,36,40,40,0.5631067961165048,2
+pneumonia,cv_fold,0,American Indian/Alaska Native,11,6,8,3,8,2,6,2,8,0.2727272727272727,0
+pneumonia,cv_fold,0,Asian,151,88,106,62,89,45,64,49,73,0.4105960264900662,0
+pneumonia,cv_fold,0,Black,555,312,398,267,288,151,209,177,252,0.4810810810810811,1
+pneumonia,cv_fold,0,Hispanic/Latino,186,111,137,89,97,51,77,58,87,0.478494623655914,3
+pneumonia,cv_fold,0,Multiracial,1,1,1,0,1,0,1,0,1,0.0,0
+pneumonia,cv_fold,0,Native Hawaiian/Pacific Islander,2,2,2,2,0,2,0,2,0,1.0,0
+pneumonia,cv_fold,0,Other / unspecified,155,112,129,75,80,55,68,62,74,0.4838709677419355,12
+pneumonia,cv_fold,0,Unknown / not reported,258,143,144,136,122,87,92,88,92,0.5271317829457365,3
+pneumonia,cv_fold,0,White,2729,1578,1980,1259,1470,786,1079,912,1256,0.46134115060461706,13
+pneumonia,cv_fold,1,American Indian/Alaska Native,21,6,13,9,12,4,4,7,8,0.42857142857142855,0
+pneumonia,cv_fold,1,Asian,165,73,106,84,81,36,53,47,69,0.509090909090909,1
+pneumonia,cv_fold,1,Black,559,311,408,255,304,152,224,177,265,0.4561717352415027,0
+pneumonia,cv_fold,1,Hispanic/Latino,204,119,153,88,116,55,83,66,101,0.43137254901960786,2
+pneumonia,cv_fold,1,Native Hawaiian/Pacific Islander,8,6,6,2,6,1,5,1,5,0.25,0
+pneumonia,cv_fold,1,Other / unspecified,185,123,137,75,110,47,91,52,97,0.40540540540540543,12
+pneumonia,cv_fold,1,Unknown / not reported,270,154,160,131,139,85,100,86,105,0.48518518518518516,13
+pneumonia,cv_fold,1,White,2684,1641,2027,1241,1443,793,1117,915,1272,0.46236959761549923,22
+pneumonia,cv_fold,2,American Indian/Alaska Native,8,5,5,3,5,2,4,2,4,0.375,1
+pneumonia,cv_fold,2,Asian,114,66,86,48,66,35,41,37,54,0.42105263157894735,1
+pneumonia,cv_fold,2,Black,558,328,433,244,314,156,230,185,287,0.43727598566308246,2
+pneumonia,cv_fold,2,Hispanic/Latino,176,99,132,67,109,46,73,56,90,0.3806818181818182,1
+pneumonia,cv_fold,2,Multiracial,3,2,2,1,2,1,1,1,1,0.3333333333333333,2
+pneumonia,cv_fold,2,Native Hawaiian/Pacific Islander,2,2,2,2,0,2,0,2,0,1.0,0
+pneumonia,cv_fold,2,Other / unspecified,225,130,153,89,136,58,95,62,107,0.39555555555555555,11
+pneumonia,cv_fold,2,Unknown / not reported,237,135,136,125,112,81,83,81,84,0.5274261603375527,2
+pneumonia,cv_fold,2,White,2592,1538,1882,1241,1351,777,1007,890,1156,0.47878086419753085,10
+pneumonia,cv_fold,3,American Indian/Alaska Native,17,8,12,8,9,6,5,6,9,0.47058823529411764,0
+pneumonia,cv_fold,3,Asian,115,71,93,56,59,39,42,45,55,0.48695652173913045,1
+pneumonia,cv_fold,3,Black,559,316,402,264,295,154,212,191,247,0.47227191413237923,2
+pneumonia,cv_fold,3,Hispanic/Latino,196,102,138,81,115,51,75,58,98,0.413265306122449,1
+pneumonia,cv_fold,3,Multiracial,2,2,2,1,1,1,1,1,1,0.5,0
+pneumonia,cv_fold,3,Native Hawaiian/Pacific Islander,2,1,1,1,1,1,1,1,1,0.5,0
+pneumonia,cv_fold,3,Other / unspecified,205,118,144,98,107,58,77,68,91,0.47804878048780486,15
+pneumonia,cv_fold,3,Unknown / not reported,203,126,131,93,110,61,85,65,85,0.458128078817734,8
+pneumonia,cv_fold,3,White,2780,1640,2061,1232,1548,794,1149,909,1355,0.44316546762589926,18
+pneumonia,cv_fold,4,American Indian/Alaska Native,3,1,2,2,1,1,1,1,1,0.6666666666666666,0
+pneumonia,cv_fold,4,Asian,139,82,107,50,89,36,62,40,77,0.3597122302158273,0
+pneumonia,cv_fold,4,Black,520,304,382,212,308,132,218,161,255,0.4076923076923077,6
+pneumonia,cv_fold,4,Hispanic/Latino,175,102,128,81,94,40,74,50,83,0.46285714285714286,1
+pneumonia,cv_fold,4,Native Hawaiian/Pacific Islander,2,2,2,1,1,1,1,1,1,0.5,0
+pneumonia,cv_fold,4,Other / unspecified,210,126,141,94,116,59,84,61,94,0.44761904761904764,14
+pneumonia,cv_fold,4,Unknown / not reported,247,135,138,140,107,73,83,74,85,0.5668016194331984,9
+pneumonia,cv_fold,4,White,2881,1670,2075,1324,1557,824,1152,940,1330,0.4595626518569941,16
+mortality_48h,overall,all,American Indian/Alaska Native,385,71,128,2,383,1,71,1,128,0.005194805194805195,5
+mortality_48h,overall,all,Asian,3688,886,1340,75,3613,46,876,46,1327,0.020336225596529284,9
+mortality_48h,overall,all,Black,13569,3434,5528,225,13344,137,3412,137,5482,0.016581914658412557,56
+mortality_48h,overall,all,Hispanic/Latino,4484,1225,1887,48,4436,31,1215,31,1871,0.010704727921498661,34
+mortality_48h,overall,all,Multiracial,62,20,30,1,61,1,19,1,29,0.016129032258064516,6
+mortality_48h,overall,all,Native Hawaiian/Pacific Islander,116,38,46,5,111,3,36,3,44,0.04310344827586207,4
+mortality_48h,overall,all,Other / unspecified,5224,1389,1837,71,5153,43,1378,43,1822,0.013591117917304748,264
+mortality_48h,overall,all,Unknown / not reported,7910,1591,1698,310,7600,194,1500,194,1601,0.039190897597977246,140
+mortality_48h,overall,all,White,74524,18154,27505,1339,73185,804,17957,804,27195,0.017967366217594333,321
+mortality_48h,evaluation,oof,American Indian/Alaska Native,380,70,125,2,378,1,70,1,125,0.005263157894736842,5
+mortality_48h,evaluation,oof,Asian,3591,880,1319,64,3527,43,871,43,1307,0.017822333611807295,9
+mortality_48h,evaluation,oof,Black,13226,3389,5402,217,13009,133,3367,133,5357,0.016407076969605323,51
+mortality_48h,evaluation,oof,Hispanic/Latino,4464,1219,1870,48,4416,31,1209,31,1854,0.010752688172043012,34
+mortality_48h,evaluation,oof,Multiracial,57,19,27,1,56,1,18,1,26,0.017543859649122806,6
+mortality_48h,evaluation,oof,Native Hawaiian/Pacific Islander,116,38,46,5,111,3,36,3,44,0.04310344827586207,4
+mortality_48h,evaluation,oof,Other / unspecified,5172,1374,1814,70,5102,42,1364,42,1800,0.013534416086620264,253
+mortality_48h,evaluation,oof,Unknown / not reported,7877,1588,1694,310,7567,194,1497,194,1597,0.03935508442300368,139
+mortality_48h,evaluation,oof,White,73315,17972,27114,1308,72007,781,17779,781,26811,0.017840823842324216,314
+mortality_48h,evaluation,test,American Indian/Alaska Native,5,1,3,0,5,0,1,0,3,0.0,0
+mortality_48h,evaluation,test,Asian,97,6,21,11,86,3,5,3,20,0.1134020618556701,0
+mortality_48h,evaluation,test,Black,343,45,126,8,335,4,45,4,125,0.023323615160349854,5
+mortality_48h,evaluation,test,Hispanic/Latino,20,6,17,0,20,0,6,0,17,0.0,0
+mortality_48h,evaluation,test,Multiracial,5,1,3,0,5,0,1,0,3,0.0,0
+mortality_48h,evaluation,test,Other / unspecified,52,15,23,1,51,1,14,1,22,0.019230769230769232,11
+mortality_48h,evaluation,test,Unknown / not reported,33,3,4,0,33,0,3,0,4,0.0,1
+mortality_48h,evaluation,test,White,1209,182,391,31,1178,23,178,23,384,0.02564102564102564,7
+mortality_48h,official_split,test,American Indian/Alaska Native,5,1,3,0,5,0,1,0,3,0.0,0
+mortality_48h,official_split,test,Asian,97,6,21,11,86,3,5,3,20,0.1134020618556701,0
+mortality_48h,official_split,test,Black,343,45,126,8,335,4,45,4,125,0.023323615160349854,5
+mortality_48h,official_split,test,Hispanic/Latino,20,6,17,0,20,0,6,0,17,0.0,0
+mortality_48h,official_split,test,Multiracial,5,1,3,0,5,0,1,0,3,0.0,0
+mortality_48h,official_split,test,Other / unspecified,52,15,23,1,51,1,14,1,22,0.019230769230769232,11
+mortality_48h,official_split,test,Unknown / not reported,33,3,4,0,33,0,3,0,4,0.0,1
+mortality_48h,official_split,test,White,1209,182,391,31,1178,23,178,23,384,0.02564102564102564,7
+mortality_48h,official_split,train,American Indian/Alaska Native,377,69,124,2,375,1,69,1,124,0.005305039787798408,5
+mortality_48h,official_split,train,Asian,3569,875,1314,64,3505,43,866,43,1302,0.017932193891846457,9
+mortality_48h,official_split,train,Black,13154,3364,5371,217,12937,133,3342,133,5326,0.016496883077390907,51
+mortality_48h,official_split,train,Hispanic/Latino,4410,1208,1854,47,4363,30,1198,30,1838,0.010657596371882086,34
+mortality_48h,official_split,train,Multiracial,57,19,27,1,56,1,18,1,26,0.017543859649122806,6
+mortality_48h,official_split,train,Native Hawaiian/Pacific Islander,115,37,45,5,110,3,35,3,43,0.043478260869565216,4
+mortality_48h,official_split,train,Other / unspecified,5048,1355,1783,70,4978,42,1345,42,1769,0.01386687797147385,250
+mortality_48h,official_split,train,Unknown / not reported,7832,1572,1676,308,7524,192,1483,192,1581,0.03932584269662921,139
+mortality_48h,official_split,train,White,72716,17839,26897,1305,71411,778,17648,778,26596,0.017946531712415423,311
+mortality_48h,official_split,validate,American Indian/Alaska Native,3,1,1,0,3,0,1,0,1,0.0,0
+mortality_48h,official_split,validate,Asian,22,5,5,0,22,0,5,0,5,0.0,0
+mortality_48h,official_split,validate,Black,72,25,31,0,72,0,25,0,31,0.0,0
+mortality_48h,official_split,validate,Hispanic/Latino,54,11,16,1,53,1,11,1,16,0.018518518518518517,0
+mortality_48h,official_split,validate,Native Hawaiian/Pacific Islander,1,1,1,0,1,0,1,0,1,0.0,0
+mortality_48h,official_split,validate,Other / unspecified,124,19,31,0,124,0,19,0,31,0.0,3
+mortality_48h,official_split,validate,Unknown / not reported,45,16,18,2,43,2,14,2,16,0.044444444444444446,0
+mortality_48h,official_split,validate,White,599,133,217,3,596,3,131,3,215,0.005008347245409015,3
+mortality_48h,cv_fold,0,American Indian/Alaska Native,70,11,19,0,70,0,11,0,19,0.0,0
+mortality_48h,cv_fold,0,Asian,784,182,267,20,764,10,182,10,267,0.025510204081632654,1
+mortality_48h,cv_fold,0,Black,2494,698,1061,38,2456,19,696,19,1053,0.015236567762630313,11
+mortality_48h,cv_fold,0,Hispanic/Latino,736,230,352,7,729,4,230,4,351,0.009510869565217392,10
+mortality_48h,cv_fold,0,Multiracial,5,4,4,0,5,0,4,0,4,0.0,2
+mortality_48h,cv_fold,0,Native Hawaiian/Pacific Islander,24,9,12,0,24,0,9,0,12,0.0,1
+mortality_48h,cv_fold,0,Other / unspecified,1085,299,380,8,1077,5,299,5,380,0.007373271889400922,59
+mortality_48h,cv_fold,0,Unknown / not reported,1425,304,324,47,1378,31,282,31,301,0.03298245614035088,28
+mortality_48h,cv_fold,0,White,15015,3578,5447,285,14730,160,3538,160,5379,0.01898101898101898,66
+mortality_48h,cv_fold,1,American Indian/Alaska Native,102,16,32,2,100,1,16,1,32,0.0196078431372549,1
+mortality_48h,cv_fold,1,Asian,551,166,245,15,536,11,162,11,240,0.02722323049001815,3
+mortality_48h,cv_fold,1,Black,3087,708,1180,41,3046,25,704,25,1171,0.013281503077421444,10
+mortality_48h,cv_fold,1,Hispanic/Latino,826,263,383,7,819,6,261,6,379,0.00847457627118644,5
+mortality_48h,cv_fold,1,Multiracial,29,4,11,0,29,0,4,0,11,0.0,1
+mortality_48h,cv_fold,1,Native Hawaiian/Pacific Islander,6,5,6,0,6,0,5,0,6,0.0,0
+mortality_48h,cv_fold,1,Other / unspecified,1005,268,372,17,988,10,264,10,367,0.01691542288557214,47
+mortality_48h,cv_fold,1,Unknown / not reported,1671,327,351,74,1597,46,304,46,327,0.04428485936564931,29
+mortality_48h,cv_fold,1,White,14364,3547,5284,249,14115,150,3515,150,5229,0.01733500417710944,62
+mortality_48h,cv_fold,2,American Indian/Alaska Native,33,9,18,0,33,0,9,0,18,0.0,1
+mortality_48h,cv_fold,2,Asian,803,180,287,11,792,7,180,7,285,0.0136986301369863,3
+mortality_48h,cv_fold,2,Black,2621,646,1024,41,2580,25,642,25,1017,0.01564288439526898,7
+mortality_48h,cv_fold,2,Hispanic/Latino,912,241,381,14,898,10,238,10,376,0.015350877192982455,6
+mortality_48h,cv_fold,2,Multiracial,9,4,4,0,9,0,4,0,4,0.0,1
+mortality_48h,cv_fold,2,Native Hawaiian/Pacific Islander,51,14,16,1,50,1,13,1,15,0.0196078431372549,3
+mortality_48h,cv_fold,2,Other / unspecified,1001,256,344,19,982,13,253,13,340,0.01898101898101898,45
+mortality_48h,cv_fold,2,Unknown / not reported,1537,307,320,54,1483,30,301,30,313,0.03513337670787248,26
+mortality_48h,cv_fold,2,White,14673,3647,5538,265,14408,160,3600,160,5469,0.018060383016424725,57
+mortality_48h,cv_fold,3,American Indian/Alaska Native,140,20,39,0,140,0,20,0,39,0.0,2
+mortality_48h,cv_fold,3,Asian,595,162,217,8,587,7,158,7,213,0.013445378151260505,1
+mortality_48h,cv_fold,3,Black,2410,694,1095,57,2353,39,686,39,1082,0.023651452282157676,11
+mortality_48h,cv_fold,3,Hispanic/Latino,955,245,394,7,948,5,243,5,392,0.007329842931937173,7
+mortality_48h,cv_fold,3,Multiracial,7,2,2,0,7,0,2,0,2,0.0,1
+mortality_48h,cv_fold,3,Native Hawaiian/Pacific Islander,7,5,6,2,5,1,4,1,5,0.2857142857142857,0
+mortality_48h,cv_fold,3,Other / unspecified,1148,275,355,11,1137,7,273,7,353,0.009581881533101045,53
+mortality_48h,cv_fold,3,Unknown / not reported,1912,334,358,71,1841,48,309,48,331,0.03713389121338912,30
+mortality_48h,cv_fold,3,White,14466,3595,5426,249,14217,152,3556,152,5364,0.01721277478224803,67
+mortality_48h,cv_fold,4,American Indian/Alaska Native,35,14,17,0,35,0,14,0,17,0.0,1
+mortality_48h,cv_fold,4,Asian,858,190,303,10,848,8,189,8,302,0.011655011655011656,1
+mortality_48h,cv_fold,4,Black,2614,643,1042,40,2574,25,639,25,1034,0.015302218821729151,12
+mortality_48h,cv_fold,4,Hispanic/Latino,1035,240,360,13,1022,6,237,6,356,0.012560386473429951,6
+mortality_48h,cv_fold,4,Multiracial,7,5,6,1,6,1,4,1,5,0.14285714285714285,1
+mortality_48h,cv_fold,4,Native Hawaiian/Pacific Islander,28,5,6,2,26,1,5,1,6,0.07142857142857142,0
+mortality_48h,cv_fold,4,Other / unspecified,933,276,363,15,918,7,275,7,360,0.01607717041800643,49
+mortality_48h,cv_fold,4,Unknown / not reported,1332,316,341,64,1268,39,301,39,325,0.04804804804804805,26
+mortality_48h,cv_fold,4,White,14797,3605,5419,260,14537,159,3570,159,5370,0.017571129282962762,62

@@ -1,0 +1,451 @@
+outcome,model,cohort,race_group,primary,eligible,status,n_studies,n_patients,positive_patients,negative_patients,positive_studies,negative_studies,prevalence,inconsistent_race_patients,metric,estimate,ci_lower,ci_upper,valid_bootstraps
+mortality_48h,image_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,auroc,0.7675343023267912,0.7533133665089926,0.7811368089764569,1000
+mortality_48h,image_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,auprc,0.05258623745974262,0.04570403507009202,0.06257344194255368,1000
+mortality_48h,image_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,sensitivity,0.6880733944954128,0.6587376513331312,0.7178211933383309,1000
+mortality_48h,image_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,specificity,0.70283444665102,0.6942862947518686,0.7114630797367367,1000
+mortality_48h,image_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,precision,0.04036236433760875,0.03678356320946339,0.043993330118693344,1000
+mortality_48h,image_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,recall,0.6880733944954128,0.6587376513331312,0.7178211933383309,1000
+mortality_48h,image_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,accuracy,0.7025710973197845,0.6942122081133415,0.7109960225000259,1000
+mortality_48h,image_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,f1,0.07625180038973142,0.06977159334910381,0.08278026471852168,1000
+mortality_48h,image_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,fpr,0.29716555334898,0.28853692026326333,0.30571370524813146,1000
+mortality_48h,image_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,positive_prediction_rate,0.30413967128145675,0.2954813417725443,0.31252340935575,1000
+mortality_48h,image_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,auroc,0.7846811477201356,0.7482602153830848,0.8171671075392573,1000
+mortality_48h,image_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,auprc,0.07367654731156335,0.04648276790840838,0.11326128325562841,1000
+mortality_48h,image_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,sensitivity,0.6774193548387096,0.5975609756097561,0.7432033319164242,1000
+mortality_48h,image_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,specificity,0.7162733492197709,0.695944866846918,0.7370389148839069,1000
+mortality_48h,image_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,precision,0.038301198540906724,0.030479413797677813,0.047661440674744954,1000
+mortality_48h,image_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,recall,0.6774193548387096,0.5975609756097561,0.7432033319164242,1000
+mortality_48h,image_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,accuracy,0.7156358687433843,0.6955203698627065,0.7359312594994067,1000
+mortality_48h,image_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,f1,0.07250308261405672,0.05798133252495024,0.08903772664132598,1000
+mortality_48h,image_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,fpr,0.2837266507802291,0.26296108511609306,0.3040551331530821,1000
+mortality_48h,image_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,positive_prediction_rate,0.29018599727808864,0.2694801083867505,0.31091960203883956,1000
+mortality_48h,image_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,auroc,0.7553028423589454,0.6904604467393821,0.816950256678487,1000
+mortality_48h,image_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,auprc,0.0507575928163606,0.028742052358832745,0.09915497049434437,1000
+mortality_48h,image_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,sensitivity,0.640625,0.5,0.7654629629629629,1000
+mortality_48h,image_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,specificity,0.6807485114828467,0.6249241800206293,0.7350964696863292,1000
+mortality_48h,image_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,precision,0.03513281919451585,0.02167451412135591,0.05300002138544411,1000
+mortality_48h,image_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,recall,0.640625,0.5,0.7654629629629629,1000
+mortality_48h,image_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,accuracy,0.6800334168755221,0.6256754552197119,0.7323917688655809,1000
+mortality_48h,image_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,f1,0.06661251015434606,0.04151210916410194,0.09869235278791036,1000
+mortality_48h,image_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,fpr,0.3192514885171534,0.2649035303136707,0.3750758199793706,1000
+mortality_48h,image_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,positive_prediction_rate,0.32497911445279865,0.2707698393009484,0.38036862245786335,1000
+mortality_48h,image_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,auroc,0.8137549064009661,0.7516878955681047,0.8678442174788854,1000
+mortality_48h,image_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,auprc,0.0965336145354034,0.03238905091042711,0.21545639671374567,1000
+mortality_48h,image_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,sensitivity,0.5833333333333334,0.4313025210084034,0.717391304347826,1000
+mortality_48h,image_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,specificity,0.7844202898550725,0.7580966741218884,0.8148928189293374,1000
+mortality_48h,image_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,precision,0.02857142857142857,0.01566887199293372,0.0434271253999056,1000
+mortality_48h,image_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,recall,0.5833333333333334,0.4313025210084034,0.717391304347826,1000
+mortality_48h,image_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,accuracy,0.782258064516129,0.7560498076620398,0.8124009752247091,1000
+mortality_48h,image_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,f1,0.054474708171206226,0.03020456045936015,0.08095559845559845,1000
+mortality_48h,image_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,fpr,0.21557971014492755,0.18510718107066257,0.24190332587811153,1000
+mortality_48h,image_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,positive_prediction_rate,0.21953405017921146,0.1893594679915127,0.24569903172968832,1000
+mortality_48h,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,auroc,,,,0
+mortality_48h,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,auprc,,,,0
+mortality_48h,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,sensitivity,,,,0
+mortality_48h,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,specificity,,,,0
+mortality_48h,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,precision,,,,0
+mortality_48h,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,recall,,,,0
+mortality_48h,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,accuracy,,,,0
+mortality_48h,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,f1,,,,0
+mortality_48h,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,fpr,,,,0
+mortality_48h,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,positive_prediction_rate,,,,0
+mortality_48h,image_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,auroc,,,,0
+mortality_48h,image_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,auprc,,,,0
+mortality_48h,image_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,sensitivity,,,,0
+mortality_48h,image_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,specificity,,,,0
+mortality_48h,image_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,precision,,,,0
+mortality_48h,image_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,recall,,,,0
+mortality_48h,image_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,accuracy,,,,0
+mortality_48h,image_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,f1,,,,0
+mortality_48h,image_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,fpr,,,,0
+mortality_48h,image_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,positive_prediction_rate,,,,0
+mortality_48h,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,auroc,,,,0
+mortality_48h,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,auprc,,,,0
+mortality_48h,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,sensitivity,,,,0
+mortality_48h,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,specificity,,,,0
+mortality_48h,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,precision,,,,0
+mortality_48h,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,recall,,,,0
+mortality_48h,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,accuracy,,,,0
+mortality_48h,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,f1,,,,0
+mortality_48h,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,fpr,,,,0
+mortality_48h,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,positive_prediction_rate,,,,0
+mortality_48h,image_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,auroc,,,,0
+mortality_48h,image_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,auprc,,,,0
+mortality_48h,image_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,sensitivity,,,,0
+mortality_48h,image_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,specificity,,,,0
+mortality_48h,image_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,precision,,,,0
+mortality_48h,image_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,recall,,,,0
+mortality_48h,image_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,accuracy,,,,0
+mortality_48h,image_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,f1,,,,0
+mortality_48h,image_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,fpr,,,,0
+mortality_48h,image_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,positive_prediction_rate,,,,0
+mortality_48h,image_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,auroc,,,,0
+mortality_48h,image_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,auprc,,,,0
+mortality_48h,image_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,sensitivity,,,,0
+mortality_48h,image_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,specificity,,,,0
+mortality_48h,image_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,precision,,,,0
+mortality_48h,image_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,recall,,,,0
+mortality_48h,image_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,accuracy,,,,0
+mortality_48h,image_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,f1,,,,0
+mortality_48h,image_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,fpr,,,,0
+mortality_48h,image_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,positive_prediction_rate,,,,0
+mortality_48h,ehr_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,auroc,0.835107556651496,0.8214525798539137,0.8481865492953117,1000
+mortality_48h,ehr_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,auprc,0.1912727012984801,0.16597176831762145,0.22115018276283735,1000
+mortality_48h,ehr_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,sensitivity,0.06116207951070336,0.04728575352499542,0.0774453545606149,1000
+mortality_48h,ehr_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,specificity,0.9991667476773092,0.9988772187542735,0.9994144104631053,1000
+mortality_48h,ehr_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,precision,0.5714285714285714,0.47333846153846154,0.6666666666666666,1000
+mortality_48h,ehr_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,recall,0.06116207951070336,0.04728575352499542,0.0774453545606149,1000
+mortality_48h,ehr_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,accuracy,0.982431971629271,0.9810335427556557,0.9838387526261994,1000
+mortality_48h,ehr_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,f1,0.11049723756906077,0.08656666314379789,0.13770283744388603,1000
+mortality_48h,ehr_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,fpr,0.0008332523226908494,0.0005855895368946721,0.0011227812457264594,1000
+mortality_48h,ehr_only,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,positive_prediction_rate,0.0019095683011662006,0.0015443345353163354,0.002350183047857958,1000
+mortality_48h,ehr_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,auroc,0.8390493926041276,0.8029481508731668,0.8743421024466113,1000
+mortality_48h,ehr_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,auprc,0.16588384592980368,0.1127801770911148,0.24393354975892223,1000
+mortality_48h,ehr_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,sensitivity,0.07834101382488479,0.043285378414688755,0.1179224335726445,1000
+mortality_48h,ehr_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,specificity,0.9987700822507495,0.9978961002671438,0.9994745691282485,1000
+mortality_48h,ehr_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,precision,0.5151515151515151,0.31803977272727274,0.7407407407407407,1000
+mortality_48h,ehr_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,recall,0.07834101382488479,0.043285378414688755,0.1179224335726445,1000
+mortality_48h,ehr_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,accuracy,0.9836685316800242,0.9803902265181765,0.9864582547428358,1000
+mortality_48h,ehr_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,f1,0.136,0.07756962864721485,0.2,1000
+mortality_48h,ehr_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,fpr,0.001229917749250519,0.0005254308717515602,0.002103899732856132,1000
+mortality_48h,ehr_only,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,positive_prediction_rate,0.0024950854377740815,0.001519869443428758,0.0035977930665447837,1000
+mortality_48h,ehr_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,auroc,0.7707395626594841,0.6926719735948721,0.8434655023379151,1000
+mortality_48h,ehr_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,auprc,0.12066651378488605,0.056547896431866224,0.22489416896920722,1000
+mortality_48h,ehr_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,sensitivity,0.03125,0.0,0.08224966235770784,1000
+mortality_48h,ehr_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,specificity,0.9994329458463284,0.9982772106717155,1.0,1000
+mortality_48h,ehr_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,precision,0.5,0.0,1.0,960
+mortality_48h,ehr_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,recall,0.03125,0.0,0.08224966235770784,1000
+mortality_48h,ehr_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,accuracy,0.9821776663881927,0.9753775557620817,0.9873940998983193,1000
+mortality_48h,ehr_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,f1,0.058823529411764705,0.0,0.1519973697188886,1000
+mortality_48h,ehr_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,fpr,0.0005670541536716756,0.0,0.0017227893282844519,1000
+mortality_48h,ehr_only,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,positive_prediction_rate,0.001113895850737956,0.0,0.0025278266724355477,1000
+mortality_48h,ehr_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,auroc,0.8180999018719807,0.7420105832738008,0.8850456418478665,1000
+mortality_48h,ehr_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,auprc,0.2218141944521781,0.09379119440099845,0.4098374593442004,1000
+mortality_48h,ehr_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,sensitivity,0.041666666666666664,0.0,0.1029992260061919,1000
+mortality_48h,ehr_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,specificity,0.9997735507246377,0.9992582190402767,1.0,1000
+mortality_48h,ehr_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,precision,0.6666666666666666,0.0,1.0,952
+mortality_48h,ehr_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,recall,0.041666666666666664,0.0,0.1029992260061919,1000
+mortality_48h,ehr_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,accuracy,0.9894713261648745,0.9852056301332944,0.9931856097906957,1000
+mortality_48h,ehr_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,f1,0.0784313725490196,0.0,0.18518518518518517,1000
+mortality_48h,ehr_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,fpr,0.00022644927536231884,0.0,0.0007417809597232724,1000
+mortality_48h,ehr_only,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,positive_prediction_rate,0.0006720430107526882,0.0,0.0015941085712996286,1000
+mortality_48h,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,auroc,,,,0
+mortality_48h,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,auprc,,,,0
+mortality_48h,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,sensitivity,,,,0
+mortality_48h,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,specificity,,,,0
+mortality_48h,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,precision,,,,0
+mortality_48h,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,recall,,,,0
+mortality_48h,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,accuracy,,,,0
+mortality_48h,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,f1,,,,0
+mortality_48h,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,fpr,,,,0
+mortality_48h,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,positive_prediction_rate,,,,0
+mortality_48h,ehr_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,auroc,,,,0
+mortality_48h,ehr_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,auprc,,,,0
+mortality_48h,ehr_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,sensitivity,,,,0
+mortality_48h,ehr_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,specificity,,,,0
+mortality_48h,ehr_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,precision,,,,0
+mortality_48h,ehr_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,recall,,,,0
+mortality_48h,ehr_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,accuracy,,,,0
+mortality_48h,ehr_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,f1,,,,0
+mortality_48h,ehr_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,fpr,,,,0
+mortality_48h,ehr_only,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,positive_prediction_rate,,,,0
+mortality_48h,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,auroc,,,,0
+mortality_48h,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,auprc,,,,0
+mortality_48h,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,sensitivity,,,,0
+mortality_48h,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,specificity,,,,0
+mortality_48h,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,precision,,,,0
+mortality_48h,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,recall,,,,0
+mortality_48h,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,accuracy,,,,0
+mortality_48h,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,f1,,,,0
+mortality_48h,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,fpr,,,,0
+mortality_48h,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,positive_prediction_rate,,,,0
+mortality_48h,ehr_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,auroc,,,,0
+mortality_48h,ehr_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,auprc,,,,0
+mortality_48h,ehr_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,sensitivity,,,,0
+mortality_48h,ehr_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,specificity,,,,0
+mortality_48h,ehr_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,precision,,,,0
+mortality_48h,ehr_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,recall,,,,0
+mortality_48h,ehr_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,accuracy,,,,0
+mortality_48h,ehr_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,f1,,,,0
+mortality_48h,ehr_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,fpr,,,,0
+mortality_48h,ehr_only,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,positive_prediction_rate,,,,0
+mortality_48h,ehr_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,auroc,,,,0
+mortality_48h,ehr_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,auprc,,,,0
+mortality_48h,ehr_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,sensitivity,,,,0
+mortality_48h,ehr_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,specificity,,,,0
+mortality_48h,ehr_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,precision,,,,0
+mortality_48h,ehr_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,recall,,,,0
+mortality_48h,ehr_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,accuracy,,,,0
+mortality_48h,ehr_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,f1,,,,0
+mortality_48h,ehr_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,fpr,,,,0
+mortality_48h,ehr_only,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,positive_prediction_rate,,,,0
+mortality_48h,early_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,auroc,0.8457183529005355,0.8329933033087805,0.8575866871660318,1000
+mortality_48h,early_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,auprc,0.1728090329723279,0.14725276233337223,0.20183294797057122,1000
+mortality_48h,early_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,sensitivity,0.7033639143730887,0.6759971568107306,0.7313831211932559,1000
+mortality_48h,early_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,specificity,0.8062966100518005,0.7995670871126204,0.8132401930156666,1000
+mortality_48h,early_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,precision,0.06187785848802798,0.05686139657893895,0.06731013388734995,1000
+mortality_48h,early_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,recall,0.7033639143730887,0.6759971568107306,0.7313831211932559,1000
+mortality_48h,early_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,accuracy,0.8044602059605811,0.7978822340246416,0.8113175246449931,1000
+mortality_48h,early_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,f1,0.11374876360039565,0.10510315113119958,0.12328911079495858,1000
+mortality_48h,early_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,fpr,0.19370338994819947,0.18675980698433334,0.20043291288737963,1000
+mortality_48h,early_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,positive_prediction_rate,0.2027961535838505,0.1957416184377235,0.20934967517485997,1000
+mortality_48h,early_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,auroc,0.866600329513102,0.8353421597670933,0.8921322570248351,1000
+mortality_48h,early_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,auprc,0.15420303354262943,0.10557365970671652,0.22794154636532596,1000
+mortality_48h,early_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,sensitivity,0.7096774193548387,0.6345969945355191,0.7757948964339099,1000
+mortality_48h,early_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,specificity,0.8300407410254439,0.8159945248465614,0.8452339547076987,1000
+mortality_48h,early_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,precision,0.06511627906976744,0.05252552586144483,0.08003988658088947,1000
+mortality_48h,early_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,recall,0.7096774193548387,0.6345969945355191,0.7757948964339099,1000
+mortality_48h,early_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,accuracy,0.8280659307424769,0.813616007696763,0.8429001983101161,1000
+mortality_48h,early_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,f1,0.1192873741285825,0.0972740148045652,0.14471803710038153,1000
+mortality_48h,early_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,fpr,0.16995925897455608,0.15476604529230137,0.18400547515343854,1000
+mortality_48h,early_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,positive_prediction_rate,0.17881445637380916,0.16386388649317535,0.19352785959399188,1000
+mortality_48h,early_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,auroc,0.8142897646725261,0.753424463662484,0.8651782133247481,1000
+mortality_48h,early_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,auprc,0.09621674959540603,0.050907687845669576,0.18816856727352232,1000
+mortality_48h,early_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,sensitivity,0.671875,0.5356547619047619,0.7887509266123054,1000
+mortality_48h,early_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,specificity,0.7969946129855401,0.7509682172070562,0.8386449855016239,1000
+mortality_48h,early_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,precision,0.05665349143610013,0.036495399939172744,0.08290063840938966,1000
+mortality_48h,early_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,recall,0.671875,0.5356547619047619,0.7887509266123054,1000
+mortality_48h,early_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,accuracy,0.7947646895015316,0.7496464319655941,0.8357023332633089,1000
+mortality_48h,early_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,f1,0.10449574726609964,0.06865920786919419,0.14858848614072492,1000
+mortality_48h,early_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,fpr,0.2030053870144599,0.16135501449837608,0.24903178279294375,1000
+mortality_48h,early_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,positive_prediction_rate,0.21136173767752714,0.16898441630763666,0.25463848546364976,1000
+mortality_48h,early_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,auroc,0.8760001509661836,0.8170918748258381,0.9228564138250811,1000
+mortality_48h,early_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,auprc,0.14761636225598027,0.06421783230189247,0.28866865269316555,1000
+mortality_48h,early_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,sensitivity,0.6875,0.5134961884961885,0.8269230769230769,1000
+mortality_48h,early_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,specificity,0.8577898550724637,0.8349483480948133,0.8789591798408538,1000
+mortality_48h,early_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,precision,0.049924357034795766,0.02635335593742776,0.0781758957654723,1000
+mortality_48h,early_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,recall,0.6875,0.5134961884961885,0.8269230769230769,1000
+mortality_48h,early_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,accuracy,0.8559587813620072,0.8332944056934565,0.8771964313164398,1000
+mortality_48h,early_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,f1,0.0930888575458392,0.050407828329569714,0.14178034581631765,1000
+mortality_48h,early_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,fpr,0.14221014492753623,0.12104082015914615,0.16505165190518667,1000
+mortality_48h,early_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,positive_prediction_rate,0.14807347670250895,0.12675918283324392,0.17032891525650265,1000
+mortality_48h,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,auroc,,,,0
+mortality_48h,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,auprc,,,,0
+mortality_48h,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,sensitivity,,,,0
+mortality_48h,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,specificity,,,,0
+mortality_48h,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,precision,,,,0
+mortality_48h,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,recall,,,,0
+mortality_48h,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,accuracy,,,,0
+mortality_48h,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,f1,,,,0
+mortality_48h,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,fpr,,,,0
+mortality_48h,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,positive_prediction_rate,,,,0
+mortality_48h,early_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,auroc,,,,0
+mortality_48h,early_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,auprc,,,,0
+mortality_48h,early_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,sensitivity,,,,0
+mortality_48h,early_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,specificity,,,,0
+mortality_48h,early_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,precision,,,,0
+mortality_48h,early_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,recall,,,,0
+mortality_48h,early_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,accuracy,,,,0
+mortality_48h,early_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,f1,,,,0
+mortality_48h,early_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,fpr,,,,0
+mortality_48h,early_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,positive_prediction_rate,,,,0
+mortality_48h,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,auroc,,,,0
+mortality_48h,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,auprc,,,,0
+mortality_48h,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,sensitivity,,,,0
+mortality_48h,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,specificity,,,,0
+mortality_48h,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,precision,,,,0
+mortality_48h,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,recall,,,,0
+mortality_48h,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,accuracy,,,,0
+mortality_48h,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,f1,,,,0
+mortality_48h,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,fpr,,,,0
+mortality_48h,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,positive_prediction_rate,,,,0
+mortality_48h,early_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,auroc,,,,0
+mortality_48h,early_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,auprc,,,,0
+mortality_48h,early_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,sensitivity,,,,0
+mortality_48h,early_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,specificity,,,,0
+mortality_48h,early_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,precision,,,,0
+mortality_48h,early_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,recall,,,,0
+mortality_48h,early_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,accuracy,,,,0
+mortality_48h,early_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,f1,,,,0
+mortality_48h,early_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,fpr,,,,0
+mortality_48h,early_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,positive_prediction_rate,,,,0
+mortality_48h,early_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,auroc,,,,0
+mortality_48h,early_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,auprc,,,,0
+mortality_48h,early_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,sensitivity,,,,0
+mortality_48h,early_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,specificity,,,,0
+mortality_48h,early_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,precision,,,,0
+mortality_48h,early_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,recall,,,,0
+mortality_48h,early_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,accuracy,,,,0
+mortality_48h,early_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,f1,,,,0
+mortality_48h,early_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,fpr,,,,0
+mortality_48h,early_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,positive_prediction_rate,,,,0
+mortality_48h,late_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,auroc,0.8083252418247309,0.794756088923917,0.8209651363032558,1000
+mortality_48h,late_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,auprc,0.14679370509998915,0.12470453628841625,0.17330512449211294,1000
+mortality_48h,late_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,sensitivity,0.12385321100917432,0.10244544522814784,0.14536222469602345,1000
+mortality_48h,late_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,specificity,0.9960420514672185,0.9952846027457554,0.9967257178330139,1000
+mortality_48h,late_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,precision,0.3624161073825503,0.30652559673366836,0.42005754036413606,1000
+mortality_48h,late_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,recall,0.12385321100917432,0.10244544522814784,0.14536222469602345,1000
+mortality_48h,late_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,accuracy,0.9804814840073655,0.9789880665112374,0.9820542383798747,1000
+mortality_48h,late_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,f1,0.18461538461538463,0.155281815692478,0.21281888054294398,1000
+mortality_48h,late_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,fpr,0.003957948532781535,0.003274282166986081,0.004715397254244701,1000
+mortality_48h,late_fusion,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,positive_prediction_rate,0.006096978790152084,0.005305986826917896,0.007005716947567703,1000
+mortality_48h,late_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,auroc,0.8204777054382413,0.7849145260600648,0.851263400653847,1000
+mortality_48h,late_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,auprc,0.1493667896215927,0.09689383517906519,0.21938901327603816,1000
+mortality_48h,late_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,sensitivity,0.15207373271889402,0.10253456221198157,0.2146401935093731,1000
+mortality_48h,late_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,specificity,0.9945422399877009,0.9924466701919258,0.996401472434448,1000
+mortality_48h,late_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,precision,0.3173076923076923,0.21495134007878272,0.4444444444444444,1000
+mortality_48h,late_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,recall,0.15207373271889402,0.10253456221198157,0.2146401935093731,1000
+mortality_48h,late_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,accuracy,0.980719794344473,0.977019230853298,0.9837898734540439,1000
+mortality_48h,late_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,f1,0.205607476635514,0.14110232814220544,0.28117605420163816,1000
+mortality_48h,late_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,fpr,0.005457760012299177,0.0035985275655519705,0.007553329808074193,1000
+mortality_48h,late_fusion,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,positive_prediction_rate,0.007863299561469831,0.005661378651783967,0.010436681339003035,1000
+mortality_48h,late_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,auroc,0.7843466472923164,0.7170742302737775,0.8461451458184133,1000
+mortality_48h,late_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,auprc,0.08720687247434908,0.043017230502133484,0.17780391031439619,1000
+mortality_48h,late_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,sensitivity,0.125,0.051702220923436584,0.20689655172413793,1000
+mortality_48h,late_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,specificity,0.9906436064644174,0.9837535861871262,0.9962724254290645,1000
+mortality_48h,late_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,precision,0.1951219512195122,0.07692307692307693,0.3928841991341991,1000
+mortality_48h,late_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,recall,0.125,0.051702220923436584,0.20689655172413793,1000
+mortality_48h,late_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,accuracy,0.9752158173210804,0.967066497486942,0.9823754593918345,1000
+mortality_48h,late_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,f1,0.1523809523809524,0.06404639175257731,0.24445578231292514,1000
+mortality_48h,late_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,fpr,0.009356393535582649,0.00372757457093561,0.01624641381287382,1000
+mortality_48h,late_fusion,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,positive_prediction_rate,0.011417432470064048,0.005771580661961588,0.018467431660727424,1000
+mortality_48h,late_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,auroc,0.8483969278381642,0.786656258191215,0.9030683146145997,1000
+mortality_48h,late_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,auprc,0.1770923925862218,0.07661265693743048,0.35015723071040394,1000
+mortality_48h,late_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,sensitivity,0.16666666666666666,0.04877065302911094,0.2978723404255319,1000
+mortality_48h,late_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,specificity,0.9972826086956522,0.9956417261970776,0.9987342504842418,1000
+mortality_48h,late_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,precision,0.4,0.14285714285714285,0.608756038647343,1000
+mortality_48h,late_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,recall,0.16666666666666666,0.04877065302911094,0.2978723404255319,1000
+mortality_48h,late_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,accuracy,0.9883512544802867,0.9838468571082507,0.9922170345986624,1000
+mortality_48h,late_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,f1,0.23529411764705882,0.07272727272727272,0.3768507638072855,1000
+mortality_48h,late_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,fpr,0.002717391304347826,0.001265749515758175,0.004358273802922472,1000
+mortality_48h,late_fusion,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,positive_prediction_rate,0.004480286738351254,0.0020645991781885384,0.007254341613541437,1000
+mortality_48h,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,auroc,,,,0
+mortality_48h,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,auprc,,,,0
+mortality_48h,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,sensitivity,,,,0
+mortality_48h,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,specificity,,,,0
+mortality_48h,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,precision,,,,0
+mortality_48h,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,recall,,,,0
+mortality_48h,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,accuracy,,,,0
+mortality_48h,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,f1,,,,0
+mortality_48h,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,fpr,,,,0
+mortality_48h,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,positive_prediction_rate,,,,0
+mortality_48h,late_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,auroc,,,,0
+mortality_48h,late_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,auprc,,,,0
+mortality_48h,late_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,sensitivity,,,,0
+mortality_48h,late_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,specificity,,,,0
+mortality_48h,late_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,precision,,,,0
+mortality_48h,late_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,recall,,,,0
+mortality_48h,late_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,accuracy,,,,0
+mortality_48h,late_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,f1,,,,0
+mortality_48h,late_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,fpr,,,,0
+mortality_48h,late_fusion,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,positive_prediction_rate,,,,0
+mortality_48h,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,auroc,,,,0
+mortality_48h,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,auprc,,,,0
+mortality_48h,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,sensitivity,,,,0
+mortality_48h,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,specificity,,,,0
+mortality_48h,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,precision,,,,0
+mortality_48h,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,recall,,,,0
+mortality_48h,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,accuracy,,,,0
+mortality_48h,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,f1,,,,0
+mortality_48h,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,fpr,,,,0
+mortality_48h,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,positive_prediction_rate,,,,0
+mortality_48h,late_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,auroc,,,,0
+mortality_48h,late_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,auprc,,,,0
+mortality_48h,late_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,sensitivity,,,,0
+mortality_48h,late_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,specificity,,,,0
+mortality_48h,late_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,precision,,,,0
+mortality_48h,late_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,recall,,,,0
+mortality_48h,late_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,accuracy,,,,0
+mortality_48h,late_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,f1,,,,0
+mortality_48h,late_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,fpr,,,,0
+mortality_48h,late_fusion,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,positive_prediction_rate,,,,0
+mortality_48h,late_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,auroc,,,,0
+mortality_48h,late_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,auprc,,,,0
+mortality_48h,late_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,sensitivity,,,,0
+mortality_48h,late_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,specificity,,,,0
+mortality_48h,late_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,precision,,,,0
+mortality_48h,late_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,recall,,,,0
+mortality_48h,late_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,accuracy,,,,0
+mortality_48h,late_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,f1,,,,0
+mortality_48h,late_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,fpr,,,,0
+mortality_48h,late_fusion,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,positive_prediction_rate,,,,0
+mortality_48h,tri_branch,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,auroc,0.8510065322820085,0.8396867991333146,0.862169678678955,1000
+mortality_48h,tri_branch,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,auprc,0.15717938265522435,0.1363731256311075,0.181271018189713,1000
+mortality_48h,tri_branch,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,sensitivity,0.7048929663608563,0.6785184307530279,0.7316147689348945,1000
+mortality_48h,tri_branch,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,specificity,0.8144208201980363,0.8078396175333761,0.8215022552030796,1000
+mortality_48h,tri_branch,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,precision,0.06454322716135807,0.059307789882706186,0.07033401533308796,1000
+mortality_48h,tri_branch,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,recall,0.7048929663608563,0.6785184307530279,0.7316147689348945,1000
+mortality_48h,tri_branch,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,accuracy,0.8124667530518993,0.80616283325563,0.8195628321933814,1000
+mortality_48h,tri_branch,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,f1,0.118258192778811,0.10931843710447267,0.1281792937801866,1000
+mortality_48h,tri_branch,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,fpr,0.1855791798019637,0.1784977447969204,0.19216038246662395,1000
+mortality_48h,tri_branch,oof,White,True,True,eligible,73315,17972,781,17779,1308,72007,0.017840823842324216,314,positive_prediction_rate,0.19484416558685125,0.18793173585051975,0.20130320428888135,1000
+mortality_48h,tri_branch,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,auroc,0.865941799243558,0.8348391739425689,0.8937893722927036,1000
+mortality_48h,tri_branch,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,auprc,0.1724672411443541,0.11869213896911691,0.2536096400186695,1000
+mortality_48h,tri_branch,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,sensitivity,0.728110599078341,0.6510372340425532,0.7938183183961042,1000
+mortality_48h,tri_branch,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,specificity,0.8306556999000692,0.8155271222279135,0.8467248785350764,1000
+mortality_48h,tri_branch,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,precision,0.06692079627276577,0.05402015053593381,0.0825772389884327,1000
+mortality_48h,tri_branch,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,recall,0.728110599078341,0.6510372340425532,0.7938183183961042,1000
+mortality_48h,tri_branch,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,accuracy,0.8289732345380312,0.8140617870489898,0.8444574271393425,1000
+mortality_48h,tri_branch,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,f1,0.1225756400310318,0.0998389035160543,0.14958595388602466,1000
+mortality_48h,tri_branch,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,fpr,0.16934430009993082,0.15327512146492359,0.18447287777208649,1000
+mortality_48h,tri_branch,oof,Black,True,True,eligible,13226,3389,133,3367,217,13009,0.016407076969605323,51,positive_prediction_rate,0.1785120217752911,0.16246696634848373,0.19380560597766677,1000
+mortality_48h,tri_branch,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,auroc,0.8207532960022682,0.7647159289713378,0.8710255823266666,1000
+mortality_48h,tri_branch,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,auprc,0.10037298316403981,0.048637482557200476,0.2146516305139882,1000
+mortality_48h,tri_branch,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,sensitivity,0.671875,0.5555555555555556,0.7808326198630137,1000
+mortality_48h,tri_branch,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,specificity,0.8009639920612418,0.7495901145631302,0.8481982643601248,1000
+mortality_48h,tri_branch,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,precision,0.05771812080536913,0.03681771787240538,0.08654394977168949,1000
+mortality_48h,tri_branch,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,recall,0.671875,0.5555555555555556,0.7808326198630137,1000
+mortality_48h,tri_branch,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,accuracy,0.7986633249791144,0.7482127010905799,0.8456770063069305,1000
+mortality_48h,tri_branch,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,f1,0.10630407911001236,0.06940916165942862,0.15403177848282337,1000
+mortality_48h,tri_branch,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,fpr,0.19903600793875814,0.15180173563987515,0.2504098854368698,1000
+mortality_48h,tri_branch,oof,Asian,True,True,eligible,3591,880,43,871,64,3527,0.017822333611807295,9,positive_prediction_rate,0.2074631021999443,0.16022863363067125,0.2569148561167488,1000
+mortality_48h,tri_branch,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,auroc,0.8816425120772947,0.8219440252889392,0.9295784293204027,1000
+mortality_48h,tri_branch,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,auprc,0.1625917657955897,0.06713172195868881,0.3065541107428512,1000
+mortality_48h,tri_branch,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,sensitivity,0.7083333333333334,0.5404885654885655,0.8378378378378378,1000
+mortality_48h,tri_branch,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,specificity,0.8729619565217391,0.8513743022798788,0.8930188097884618,1000
+mortality_48h,tri_branch,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,precision,0.05714285714285714,0.03234704885190322,0.08882252850093585,1000
+mortality_48h,tri_branch,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,recall,0.7083333333333334,0.5404885654885655,0.8378378378378378,1000
+mortality_48h,tri_branch,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,accuracy,0.8711917562724014,0.8497124129085755,0.8915170942048635,1000
+mortality_48h,tri_branch,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,f1,0.1057542768273717,0.0613003589143848,0.15946907433749538,1000
+mortality_48h,tri_branch,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,fpr,0.12703804347826086,0.10698119021153812,0.14862569772012132,1000
+mortality_48h,tri_branch,oof,Hispanic/Latino,True,True,eligible,4464,1219,31,1209,48,4416,0.010752688172043012,34,positive_prediction_rate,0.13328853046594982,0.11235524858209087,0.1544290666995919,1000
+mortality_48h,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,auroc,,,,0
+mortality_48h,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,auprc,,,,0
+mortality_48h,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,sensitivity,,,,0
+mortality_48h,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,specificity,,,,0
+mortality_48h,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,precision,,,,0
+mortality_48h,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,recall,,,,0
+mortality_48h,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,accuracy,,,,0
+mortality_48h,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,f1,,,,0
+mortality_48h,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,fpr,,,,0
+mortality_48h,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,380,70,1,70,2,378,0.005263157894736842,5,positive_prediction_rate,,,,0
+mortality_48h,tri_branch,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,auroc,,,,0
+mortality_48h,tri_branch,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,auprc,,,,0
+mortality_48h,tri_branch,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,sensitivity,,,,0
+mortality_48h,tri_branch,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,specificity,,,,0
+mortality_48h,tri_branch,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,precision,,,,0
+mortality_48h,tri_branch,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,recall,,,,0
+mortality_48h,tri_branch,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,accuracy,,,,0
+mortality_48h,tri_branch,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,f1,,,,0
+mortality_48h,tri_branch,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,fpr,,,,0
+mortality_48h,tri_branch,oof,Multiracial,False,False,nonprimary,57,19,1,18,1,56,0.017543859649122806,6,positive_prediction_rate,,,,0
+mortality_48h,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,auroc,,,,0
+mortality_48h,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,auprc,,,,0
+mortality_48h,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,sensitivity,,,,0
+mortality_48h,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,specificity,,,,0
+mortality_48h,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,precision,,,,0
+mortality_48h,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,recall,,,,0
+mortality_48h,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,accuracy,,,,0
+mortality_48h,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,f1,,,,0
+mortality_48h,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,fpr,,,,0
+mortality_48h,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,116,38,3,36,5,111,0.04310344827586207,4,positive_prediction_rate,,,,0
+mortality_48h,tri_branch,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,auroc,,,,0
+mortality_48h,tri_branch,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,auprc,,,,0
+mortality_48h,tri_branch,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,sensitivity,,,,0
+mortality_48h,tri_branch,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,specificity,,,,0
+mortality_48h,tri_branch,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,precision,,,,0
+mortality_48h,tri_branch,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,recall,,,,0
+mortality_48h,tri_branch,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,accuracy,,,,0
+mortality_48h,tri_branch,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,f1,,,,0
+mortality_48h,tri_branch,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,fpr,,,,0
+mortality_48h,tri_branch,oof,Other / unspecified,False,False,nonprimary,5172,1374,42,1364,70,5102,0.013534416086620264,253,positive_prediction_rate,,,,0
+mortality_48h,tri_branch,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,auroc,,,,0
+mortality_48h,tri_branch,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,auprc,,,,0
+mortality_48h,tri_branch,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,sensitivity,,,,0
+mortality_48h,tri_branch,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,specificity,,,,0
+mortality_48h,tri_branch,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,precision,,,,0
+mortality_48h,tri_branch,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,recall,,,,0
+mortality_48h,tri_branch,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,accuracy,,,,0
+mortality_48h,tri_branch,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,f1,,,,0
+mortality_48h,tri_branch,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,fpr,,,,0
+mortality_48h,tri_branch,oof,Unknown / not reported,False,False,nonprimary,7877,1588,194,1497,310,7567,0.03935508442300368,139,positive_prediction_rate,,,,0

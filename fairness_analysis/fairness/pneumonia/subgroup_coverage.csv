@@ -1,0 +1,46 @@
+outcome,model,cohort,race_group,primary,eligible,status,n_studies,n_patients,positive_patients,negative_patients,positive_studies,negative_studies,prevalence,inconsistent_race_patients
+pneumonia,image_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79
+pneumonia,image_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11
+pneumonia,image_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3
+pneumonia,image_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8
+pneumonia,image_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1
+pneumonia,image_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2
+pneumonia,image_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0
+pneumonia,image_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64
+pneumonia,image_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35
+pneumonia,ehr_only,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79
+pneumonia,ehr_only,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11
+pneumonia,ehr_only,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3
+pneumonia,ehr_only,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8
+pneumonia,ehr_only,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1
+pneumonia,ehr_only,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2
+pneumonia,ehr_only,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0
+pneumonia,ehr_only,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64
+pneumonia,ehr_only,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35
+pneumonia,early_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79
+pneumonia,early_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11
+pneumonia,early_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3
+pneumonia,early_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8
+pneumonia,early_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1
+pneumonia,early_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2
+pneumonia,early_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0
+pneumonia,early_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64
+pneumonia,early_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35
+pneumonia,late_fusion,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79
+pneumonia,late_fusion,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11
+pneumonia,late_fusion,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3
+pneumonia,late_fusion,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8
+pneumonia,late_fusion,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1
+pneumonia,late_fusion,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2
+pneumonia,late_fusion,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0
+pneumonia,late_fusion,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64
+pneumonia,late_fusion,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35
+pneumonia,tri_branch,oof,White,True,True,eligible,13666,8067,3974,5504,6297,7369,0.4607785745646129,79
+pneumonia,tri_branch,oof,Black,True,True,eligible,2751,1571,745,1093,1242,1509,0.4514721919302072,11
+pneumonia,tri_branch,oof,Asian,True,True,eligible,684,380,191,262,300,384,0.43859649122807015,3
+pneumonia,tri_branch,oof,Hispanic/Latino,True,True,eligible,937,533,243,382,406,531,0.43329775880469584,8
+pneumonia,tri_branch,oof,American Indian/Alaska Native,False,False,nonprimary,60,26,15,20,25,35,0.4166666666666667,1
+pneumonia,tri_branch,oof,Multiracial,False,False,nonprimary,6,5,2,3,2,4,0.3333333333333333,2
+pneumonia,tri_branch,oof,Native Hawaiian/Pacific Islander,False,False,nonprimary,16,13,7,7,8,8,0.5,0
+pneumonia,tri_branch,oof,Other / unspecified,False,False,nonprimary,980,609,277,415,431,549,0.43979591836734694,64
+pneumonia,tri_branch,oof,Unknown / not reported,False,False,nonprimary,1215,693,387,443,625,590,0.51440329218107,35

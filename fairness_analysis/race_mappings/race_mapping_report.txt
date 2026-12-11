@@ -1,0 +1,77 @@
+Admission-linked demographic coverage
+
+OOF denotes eligible development studies, not verified predictions.
+
+Patient/admission counts can overlap across race groups and outcome classes.
+
+Missing recorded race is distinct from failed admission linkage.
+
+Race inconsistency is assessed within each outcome across included admissions.
+
+pneumonia
+source: multimodal_pneumonia_studies.parquet
+n_studies: 20650
+n_patients: 11944
+n_oof_eligible: 20315
+n_test: 335
+n_unmatched: 0
+n_unknown_race: 1222
+n_unmapped_race: 0
+n_inconsistent_patients: 104
+
+mortality_48h
+source: multimodal_mortality_48h_studies.parquet
+n_studies: 109962
+n_patients: 26386
+n_oof_eligible: 108198
+n_test: 1764
+n_unmatched: 0
+n_unknown_race: 7910
+n_unmapped_race: 0
+n_inconsistent_patients: 417
+
+pneumonia: oof
+  outcome partition_type partition                       race_group  n_studies  n_patients  n_admissions  positive_studies  negative_studies  positive_patients  negative_patients  positive_admissions  negative_admissions  prevalence  inconsistent_race_patients
+pneumonia     evaluation       oof    American Indian/Alaska Native         60          26            40                25                35                 15                 20                   18                   30    0.416667                           1
+pneumonia     evaluation       oof                            Asian        684         380           498               300               384                191                262                  218                  328    0.438596                           3
+pneumonia     evaluation       oof                            Black       2751        1571          2023              1242              1509                745               1093                  891                 1306    0.451472                          11
+pneumonia     evaluation       oof                  Hispanic/Latino        937         533           688               406               531                243                382                  288                  459    0.433298                           8
+pneumonia     evaluation       oof                      Multiracial          6           5             5                 2                 4                  2                  3                    2                    3    0.333333                           2
+pneumonia     evaluation       oof Native Hawaiian/Pacific Islander         16          13            13                 8                 8                  7                  7                    7                    7    0.500000                           0
+pneumonia     evaluation       oof              Other / unspecified        980         609           704               431               549                277                415                  305                  463    0.439796                          64
+pneumonia     evaluation       oof           Unknown / not reported       1215         693           709               625               590                387                443                  394                  451    0.514403                          35
+pneumonia     evaluation       oof                            White      13666        8067         10025              6297              7369               3974               5504                 4566                 6369    0.460779                          79
+
+pneumonia: test
+  outcome partition_type partition                    race_group  n_studies  n_patients  n_admissions  positive_studies  negative_studies  positive_patients  negative_patients  positive_admissions  negative_admissions  prevalence  inconsistent_race_patients
+pneumonia     evaluation      test American Indian/Alaska Native          3           1             2                 2                 1                  1                  1                    2                    1    0.666667                           0
+pneumonia     evaluation      test                         Asian         13           4             6                10                 3                  2                  3                    3                    3    0.769231                           0
+pneumonia     evaluation      test                         Black         72          28            54                40                32                 22                 15                   34                   24    0.555556                           2
+pneumonia     evaluation      test               Hispanic/Latino          9           5             8                 5                 4                  3                  4                    5                    4    0.555556                           0
+pneumonia     evaluation      test                   Multiracial          2           1             2                 0                 2                  0                  1                    0                    2    0.000000                           0
+pneumonia     evaluation      test           Other / unspecified         11           8             8                 5                 6                  4                  5                    4                    5    0.454545                           4
+pneumonia     evaluation      test        Unknown / not reported          7           2             2                 6                 1                  1                  1                    1                    1    0.857143                           0
+pneumonia     evaluation      test                         White        218         105           164               129                89                 67                 63                  100                   77    0.591743                           2
+
+mortality_48h: oof
+      outcome partition_type partition                       race_group  n_studies  n_patients  n_admissions  positive_studies  negative_studies  positive_patients  negative_patients  positive_admissions  negative_admissions  prevalence  inconsistent_race_patients
+mortality_48h     evaluation       oof    American Indian/Alaska Native        380          70           125                 2               378                  1                 70                    1                  125    0.005263                           5
+mortality_48h     evaluation       oof                            Asian       3591         880          1319                64              3527                 43                871                   43                 1307    0.017822                           9
+mortality_48h     evaluation       oof                            Black      13226        3389          5402               217             13009                133               3367                  133                 5357    0.016407                          51
+mortality_48h     evaluation       oof                  Hispanic/Latino       4464        1219          1870                48              4416                 31               1209                   31                 1854    0.010753                          34
+mortality_48h     evaluation       oof                      Multiracial         57          19            27                 1                56                  1                 18                    1                   26    0.017544                           6
+mortality_48h     evaluation       oof Native Hawaiian/Pacific Islander        116          38            46                 5               111                  3                 36                    3                   44    0.043103                           4
+mortality_48h     evaluation       oof              Other / unspecified       5172        1374          1814                70              5102                 42               1364                   42                 1800    0.013534                         253
+mortality_48h     evaluation       oof           Unknown / not reported       7877        1588          1694               310              7567                194               1497                  194                 1597    0.039355                         139
+mortality_48h     evaluation       oof                            White      73315       17972         27114              1308             72007                781              17779                  781                26811    0.017841                         314
+
+mortality_48h: test
+      outcome partition_type partition                    race_group  n_studies  n_patients  n_admissions  positive_studies  negative_studies  positive_patients  negative_patients  positive_admissions  negative_admissions  prevalence  inconsistent_race_patients
+mortality_48h     evaluation      test American Indian/Alaska Native          5           1             3                 0                 5                  0                  1                    0                    3    0.000000                           0
+mortality_48h     evaluation      test                         Asian         97           6            21                11                86                  3                  5                    3                   20    0.113402                           0
+mortality_48h     evaluation      test                         Black        343          45           126                 8               335                  4                 45                    4                  125    0.023324                           5
+mortality_48h     evaluation      test               Hispanic/Latino         20           6            17                 0                20                  0                  6                    0                   17    0.000000                           0
+mortality_48h     evaluation      test                   Multiracial          5           1             3                 0                 5                  0                  1                    0                    3    0.000000                           0
+mortality_48h     evaluation      test           Other / unspecified         52          15            23                 1                51                  1                 14                    1                   22    0.019231                          11
+mortality_48h     evaluation      test        Unknown / not reported         33           3             4                 0                33                  0                  3                    0                    4    0.000000                           1
+mortality_48h     evaluation      test                         White       1209         182           391                31              1178                 23                178                   23                  384    0.025641                           7

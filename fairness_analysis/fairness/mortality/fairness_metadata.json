@@ -1,0 +1,81 @@
+{
+  "outcome": "mortality_48h",
+  "cohort": "pooled_oof",
+  "unit": "study",
+  "reference": "White",
+  "primary_groups": [
+    "White",
+    "Black",
+    "Asian",
+    "Hispanic/Latino"
+  ],
+  "models": [
+    "image_only",
+    "ehr_only",
+    "early_fusion",
+    "late_fusion",
+    "tri_branch"
+  ],
+  "prediction_files": {
+    "image_only": "mortality\\image_only\\oof_study_predictions.csv",
+    "ehr_only": "mortality\\ehr_only\\tuned\\oof_study_predictions.csv",
+    "early_fusion": "mortality\\early_fusion\\oof_study_predictions.csv",
+    "late_fusion": "mortality\\late_fusion\\tuned\\oof_study_predictions.csv",
+    "tri_branch": "mortality\\tri_branch\\oof_study_predictions.csv"
+  },
+  "race_mapping": "race_mappings\\mortality_48h_race_mapping.csv",
+  "min_patients": 50,
+  "min_positive": 20,
+  "min_negative": 20,
+  "threshold_source": "fixed_not_optimized",
+  "thresholds": {
+    "image_only": {
+      "0": 0.5,
+      "1": 0.5,
+      "2": 0.5,
+      "3": 0.5,
+      "4": 0.5
+    },
+    "ehr_only": {
+      "0": 0.5,
+      "1": 0.5,
+      "2": 0.5,
+      "3": 0.5,
+      "4": 0.5
+    },
+    "early_fusion": {
+      "0": 0.5,
+      "1": 0.5,
+      "2": 0.5,
+      "3": 0.5,
+      "4": 0.5
+    },
+    "late_fusion": {
+      "0": 0.5,
+      "1": 0.5,
+      "2": 0.5,
+      "3": 0.5,
+      "4": 0.5
+    },
+    "tri_branch": {
+      "0": 0.5,
+      "1": 0.5,
+      "2": 0.5,
+      "3": 0.5,
+      "4": 0.5
+    }
+  },
+  "n_bootstrap": 1000,
+  "seed": 42,
+  "bootstrap": "Percentile 95% CIs, patient-clustered and stratified by existing CV fold; common draws across models and groups.",
+  "limitations": [
+    "Developmental OOF results, not independent external validation; model selection may use validation fold labels.",
+    "Intervals condition on fitted models and omit retraining uncertainty.",
+    "No formal hypothesis tests or multiple-comparison adjustment.",
+    "Signed gaps are subgroup minus reference; equalized odds difference is maximum absolute TPR/FPR gap.",
+    "AUPRC and precision depend on prevalence; AUPRC is average precision.",
+    "Patient counts can overlap across outcome classes and race groups.",
+    "Nonprimary and insufficient groups retain coverage but metrics are suppressed.",
+    "Fixed threshold is an exploratory operating point, not a clinical decision rule."
+  ]
+}

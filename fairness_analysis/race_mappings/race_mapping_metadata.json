@@ -1,0 +1,38 @@
+{
+  "race_file": "admissions.csv",
+  "n_folds": 5,
+  "outcomes": {
+    "pneumonia": {
+      "source": "multimodal_pneumonia_studies.parquet",
+      "n_studies": 20650,
+      "n_patients": 11944,
+      "n_oof_eligible": 20315,
+      "n_test": 335,
+      "n_unmatched": 0,
+      "n_unknown_race": 1222,
+      "n_unmapped_race": 0,
+      "n_inconsistent_patients": 104
+    },
+    "mortality_48h": {
+      "source": "multimodal_mortality_48h_studies.parquet",
+      "n_studies": 109962,
+      "n_patients": 26386,
+      "n_oof_eligible": 108198,
+      "n_test": 1764,
+      "n_unmatched": 0,
+      "n_unknown_race": 7910,
+      "n_unmapped_race": 0,
+      "n_inconsistent_patients": 417
+    }
+  },
+  "study_keys": [
+    "subject_id",
+    "study_id"
+  ],
+  "admission_keys": [
+    "subject_id",
+    "hadm_id"
+  ],
+  "race_inconsistent_definition": "More than one consolidated group across included studies, including unknown.",
+  "oof_definition": "Eligible development studies with existing nonnegative cv_fold."
+}
