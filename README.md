@@ -238,6 +238,20 @@ Scripts for generating these explanations are included.
 Patient-specific explanation artifacts are not distributed
 with the repository.
 
+## Fairness Analysis
+
+The project includes a post-hoc, exploratory fairness analysis across racial groups to inform future work.
+Scripts in the fairness analysis folder use MIMIC-IV admissions records, study-level parquets, and OOF predictions
+to merge patients with racial groups and compare evaluation metrics between white, black, Asian, and Hispanic/Latino patients.
+
+Run in this order:
+
+- race_mapping.py
+- evaluate_fairness.py
+- plot_fairness_evaluation.py
+
+Current results run on Version 2 models from 12/10/2026.
+
 ## Data Privacy and Responsible Use
 
 This repository is intended to contain source code,
