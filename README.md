@@ -241,6 +241,7 @@ with the repository.
 ## Fairness Analysis
 
 The project includes a post-hoc, exploratory fairness analysis across racial groups to inform future work.
+
 Scripts in the fairness analysis folder use MIMIC-IV admissions records, study-level parquets, and OOF predictions
 to merge patients with racial groups and compare evaluation metrics between white, black, Asian, and Hispanic/Latino patients.
 
