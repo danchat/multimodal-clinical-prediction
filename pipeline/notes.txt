@@ -28,15 +28,17 @@ Use Version History section of README to track experiment changes.
 ├── .gitignore
 ├── environment.yml
 ├── requirements-frozen.txt
-├── scripts/ *TBD Were these the scripts used to submit our visual mini-deliverable? Then we may not need them if not used for anything else
+├── scripts/ *We can delete these per our discussion.
 │   └── Initial pneumonia experiment scripts 
 ├── jobs/ *Need to determine if/where to move SLURM files
 │   └── Initial pneumonia SLURM jobs
 │   └──  Mortality SLURM jobs
+|   └──visuals/
+|   └──fairness_analysis/
 └── pipeline/
     ├──v1/
     │   └──build_ehr_features.py
-    │   └──build_diagnosis_dataset.py *Currently named build_multimodal_dataset.py. Can we rename build_diagnosis_dataset.py w/o significant impact?
+    │   └──build_diagnosis_dataset.py *Was build_multimodal_dataset.py. I changed name for clarity and think it the pipeline should be fine.
     │   └──build_mortality_dataset.py
     │   └──train_image_only.py
     │   └──train_ehr_only.py
