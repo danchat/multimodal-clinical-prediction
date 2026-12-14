@@ -1,21 +1,8 @@
 #!/usr/bin/env python3
 """Probability-space permutation SHAP for the selected model; optional native TreeSHAP.
 
-Example usage:
-python generate_shap_v2.py \
-  --outcome pneumonia \
-  --model tri_branch \
-  --split test \
-  --data-dir derived/multimodal_v2 --image-data-dir derived/multimodal \
-  --evaluation-dir outputs/test_evaluation/pneumonia \
-  --image-checkpoint-dir outputs/resnet50_pneumonia \
-  --tri-branch-dir outputs/tri_branch_pneumonia \
-  --output-dir outputs/interpretability/pneumonia/shap \
-  --method permutation \
-  --samples 100 \
-  --background-size 20 \
-  --permutations 5 \
-  --plotly
+Example from the repository root:
+    python pipeline/v2/generate_shap.py --outcome pneumonia --model xgboost --split test
 """
 from interpretability_utils import Context, parser, KEYS, resolve_paths
 import numpy as np

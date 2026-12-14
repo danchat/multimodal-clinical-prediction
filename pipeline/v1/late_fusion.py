@@ -4,27 +4,8 @@
 No models are trained here. This script combines existing out-of-fold (OOF)
 predictions using a pre-specified weight. The official test set is not used.
 
-Examples:
-  python train_late_fusion.py --outcome pneumonia \
-    --image-dir outputs/resnet50_pneumonia \
-    --ehr-dir outputs/xgboost_pneumonia \
-    --config tuned --output-dir outputs/late_fusion_pneumonia
-
-  python train_late_fusion.py --outcome pneumothorax \
-    --image-dir outputs/resnet50_pneumothorax \
-    --ehr-dir outputs/xgboost_pneumothorax \
-    --config baseline --image-weight 0.5 \
-    --output-dir outputs/late_fusion_pneumothorax
-
-    
-Mortality example (note no hyperparameter tuning has been done for mortality yet, so the baseline config is used):
-    python late_fusion.py \
-        --outcome mortality_48h \
-        --image-dir outputs/image_only/mortality_48h \
-        --ehr-dir outputs/xgboost_mortality_48h \
-        --config baseline \
-        --image-weight 0.5 \
-        --output-dir outputs/late_fusion_mortality_48h
+Example from the repository root:
+    python pipeline/v1/late_fusion.py --outcome pneumonia --config tuned
 """
 from __future__ import annotations
 

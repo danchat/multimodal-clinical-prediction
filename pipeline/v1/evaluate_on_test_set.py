@@ -5,27 +5,8 @@ No fitting, training, or test-label-based model/threshold selection is performed
 Requires train_image_only.py, early_fusion.py, train_tri_branch.py, and
 train_ehr_only.py in the same directory (their classes/feature schemas are reused).
 
-Example usage:
-python evaluate_on_test_set.py \
-  --outcome pneumonia \
-  --data-dir derived/multimodal \
-  --image-checkpoint-dir outputs/resnet50_pneumonia \
-  --ehr-model-dir outputs/xgboost_pneumonia/tuned \
-  --early-fusion-dir outputs/early_fusion_pneumonia \
-  --tri-branch-dir outputs/tri_branch_pneumonia \
-  --output-dir outputs/test_evaluation/pneumonia \
-  --embedding-cache-dir derived/embedding_cache
-
-Select only a subset of models:
-python evaluate_on_test_set.py \
-    --outcome mortality_48h \
-    --models resnet50 xgboost tri_branch \
-    --data-dir derived/mortality \
-    --image-checkpoint-dir outputs/image_only/mortality_48h \
-    --ehr-model-dir outputs/xgboost_mortality_48h/baseline \
-    --tri-branch-dir outputs/tri_branch_mortality_48h \
-    --output-dir outputs/test_evaluation/mortality_48h \
-    --embedding-cache-dir derived/embedding_cache
+Example from the repository root:
+    python pipeline/v1/evaluate_on_test_set.py --outcome pneumonia
 """
 from __future__ import annotations
 import argparse

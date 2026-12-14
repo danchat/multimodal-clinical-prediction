@@ -5,20 +5,8 @@ Reads evaluate_on_test_set.py outputs; never fits models, chooses a winning mode
 changes a threshold, or recomputes test-set confidence intervals. Specify a
 model selected on DEVELOPMENT data to produce threshold-dependent figures.
 
-Examples:
-    python plot_model_evaluation.py \
-        --evaluation-dir outputs/test_evaluation \
-        --output-dir outputs/figures \
-        --backend both \
-        --dpi 300
-
-Figures for Mortality:
-    python plot_model_evaluation.py \
-        --evaluation-dir outputs/test_evaluation/mortality_48h \
-        --output-dir outputs/figures_mortality \
-        --backend both \
-        --dpi 300 \
-        --selected-model-mortality_48h tri_branch
+Example from the repository root:
+    python pipeline/v2/plot_model_evaluation.py --backend both --dpi 300
 """
 from __future__ import annotations
 import argparse

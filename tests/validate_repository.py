@@ -8,17 +8,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-REDUNDANT = {
-    ROOT / "pipeline/v2/build_diagnosis_dataset.py",
-    ROOT / "pipeline/v2/build_mortality_dataset.py",
-    ROOT / "pipeline/v2/train_image_only.py",
-}
-
 errors = []
 
 python_files = sorted(
-    p for p in (ROOT / "pipeline").rglob("*.py")
-    if p not in REDUNDANT
+    (ROOT / "pipeline").rglob("*.py")
 )
 
 python_files.append(

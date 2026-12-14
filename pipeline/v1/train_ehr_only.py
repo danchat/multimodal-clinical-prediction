@@ -4,18 +4,8 @@
 Input: multimodal_{pneumonia|pneumothorax}_studies.parquet created by
 build_diagnosis_dataset.py. The official test split is never used here.
 
-Examples:
-    python train_ehr_only.py --data-dir derived/multimodal --outcome pneumonia \
-        --output-dir outputs/xgboost_pneumonia
-    python train_ehr_only.py --data-dir derived/multimodal --outcome pneumothorax \
-        --output-dir outputs/xgboost_pneumothorax
-
-For Mortality (note no hyperparmeter tuning has been done for mortality yet, so the baseline config is used):
-    python train_ehr_only.py \
-        --data-dir derived/mortality \
-        --outcome mortality_48h \
-        --config baseline \
-        --output-dir outputs/xgboost_mortality_48h
+Example from the repository root:
+    python pipeline/v1/train_ehr_only.py --outcome pneumonia --config tuned
 """
 from __future__ import annotations
 

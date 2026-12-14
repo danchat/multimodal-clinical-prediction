@@ -1,18 +1,8 @@
 #!/usr/bin/env python3
 """Positive-class probability Grad-CAM for the selected image-capable model.
 
-Example usage:
-python generate_gradcam.py \
-  --outcome pneumonia \
-  --model tri_branch \
-  --split test \
-  --data-dir derived/multimodal \
-  --evaluation-dir outputs/test_evaluation/pneumonia \
-  --image-checkpoint-dir outputs/resnet50_pneumonia \
-  --tri-branch-dir outputs/tri_branch_pneumonia \
-  --output-dir outputs/interpretability/pneumonia/gradcam \
-  --case-manifest outputs/interpretability/pneumonia/shap/case_manifest.csv \
-  --save-fold-maps
+Example from the repository root:
+    python pipeline/v1/generate_gradcam.py --outcome pneumonia --model resnet50 --split test --save-fold-maps
 """
 from interpretability_utils import Context, parser, KEYS, resolve_paths
 import numpy as np

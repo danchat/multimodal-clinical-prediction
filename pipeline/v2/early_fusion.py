@@ -9,14 +9,8 @@ on that fold's training studies only. Outputs study-level OOF probabilities.
 Note: Image embeddings for training studies are in-sample to the frozen ResNet50;
 validation embeddings come from an encoder trained without validation patients.
 
-Example usage:
-    python early_fusion.py \
-        --outcome mortality_48h \
-        --data-dir derived/mortality_v2 \
-        --image-data-dir derived/mortality \
-        --image-checkpoint-dir outputs/image_only/mortality_48h \
-        --output-dir outputs/early_fusion_mortality_48h \
-        --embedding-cache-dir derived/embedding_cache
+Example from the repository root:
+    python pipeline/v2/early_fusion.py --outcome mortality_48h
 """
 from __future__ import annotations
 import argparse

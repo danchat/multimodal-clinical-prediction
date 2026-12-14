@@ -5,25 +5,8 @@ Reproduces Milestone II's image preprocessing and main training settings.
 Consumes frozen patient-level cv_fold assignments; never generates new folds.
 Does NOT inspect or score the held-out test set.
 
-Example usage:
-python train_image_only.py \
-  --data-dir derived/multimodal \
-  --outcome pneumonia \
-  --output-dir outputs/image_only/pneumonia
-
-Optional study-level checkpoint selection:
-python train_image_only.py \
-  --data-dir derived/multimodal \
-  --outcome pneumonia \
-  --output-dir outputs/image_only/pneumonia_study_selection \
-  --selection-level study \
-  --study-aggregation mean
-
-For Mortality:
-python train_image_only.py \
-    --data-dir derived/mortality \
-    --outcome mortality_48h \
-    --output-dir outputs/image_only/mortality_48h
+Example from the repository root:
+    python pipeline/v1/train_image_only.py --outcome pneumonia
 """
 import argparse
 import json
