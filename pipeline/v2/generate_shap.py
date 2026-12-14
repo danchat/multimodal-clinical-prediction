@@ -2,11 +2,11 @@
 """Probability-space permutation SHAP for the selected model; optional native TreeSHAP.
 
 Example usage:
-python generate_shap.py \
+python generate_shap_v2.py \
   --outcome pneumonia \
   --model tri_branch \
   --split test \
-  --data-dir derived/multimodal \
+  --data-dir derived/multimodal_v2 --image-data-dir derived/multimodal \
   --evaluation-dir outputs/test_evaluation/pneumonia \
   --image-checkpoint-dir outputs/resnet50_pneumonia \
   --tri-branch-dir outputs/tri_branch_pneumonia \
@@ -17,7 +17,7 @@ python generate_shap.py \
   --permutations 5 \
   --plotly
 """
-from interpretability_utils import Context, parser, KEYS
+from interpretability_utils import Context, parser, KEYS, resolve_paths
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -27,33 +27,33 @@ import matplotlib.pyplot as plt
 LABS=dict(zip('50983 50971 50902 50912 51006 50882 50868 50931 51221 50960'.split(), 'Sodium|Potassium|Chloride|Creatinine|BUN|Bicarbonate|Anion gap|Glucose|Hematocrit|Magnesium'.split('|')))
 def friendly(f):
     if f.startswith('lab_'):
-        _,code,stat=f.split('_'); return f'{LABS.get(code,code)} ({stat})'
-    if f.startswith(('v2_lab_', 'v2_vital_')):
-        return f.split('_', 2)[2].replace('_', ' ').title()
-    return {'v2_age_at_study':'Age at study','anchor_age':'Age','gender':'Sex (M=1, F=0)','any_lab_available':'Any lab available'}.get(f,f)
+        parts=f.split('_'); code=parts[1]; return LABS.get(code,code) + (' ('+parts[2]+')' if len(parts)>2 else '')
+    return {'anchor_age':'Age','gender':'Sex (M=1, F=0)','any_lab_available':'Any lab available'}.get(f,f)
 
 def main():
-    p=parser(__doc__); p.add_argument('--method',choices=['permutation','tree'],default='permutation'); p.add_argument('--top',type=int,default=15); p.add_argument('--samples',type=int,default=100); p.add_argument('--background-size',type=int,default=20); p.add_argument('--permutations',type=int,default=5); p.add_argument('--plotly',action='store_true'); a=p.parse_args()
+    p=parser(__doc__); p.add_argument('--method',choices=['permutation','tree'],default='permutation'); p.add_argument('--top',type=int,default=15); p.add_argument('--samples',type=int,default=100); p.add_argument('--background-size',type=int,default=20); p.add_argument('--permutations',type=int,default=5); p.add_argument('--plotly',action='store_true'); a=p.parse_args(); resolve_paths(a, "shap")
     if a.model=='resnet50': p.error('ResNet50 has no EHR input')
     if a.method=='tree' and a.model!='xgboost': p.error('Native TreeSHAP only supports XGBoost')
     if min(a.samples,a.background_size,a.permutations,a.top,a.cases_per_category)<1: p.error('Counts must be positive')
     c=Context(a); features=c.features; rng=np.random.default_rng(a.seed)
     cases=c.cases(); sample=c.studies.sample(min(a.samples,len(c.studies)),random_state=a.seed); cohort=pd.concat([sample,cases]).drop_duplicates(KEYS)
-    # Group lab summaries and availability indicators to avoid inconsistent missingness flags.
+    # Mask all summaries for each clinical variable together. Link duplicate
+    # original/expanded lab measurements and the two age representations.
     groups={f:[f] for f in features}
     if a.method=='permutation':
         import shap
-        groups = {}
-        for feature in features:
-            if feature == 'any_lab_available':
-                continue
-            if feature.startswith('lab_'):
-                group = '_'.join(feature.split('_')[:2])
-            elif feature.startswith(('v2_lab_', 'v2_vital_')):
-                group = feature.rsplit('_', 1)[0]
-            else:
-                group = feature
-            groups.setdefault(group, []).append(feature)
+        groups={}
+        aliases={'sodium':'50983','potassium':'50971','chloride':'50902','creatinine':'50912','bun':'51006','bicarbonate':'50882','anion_gap':'50868','glucose':'50931','hematocrit':'51221','magnesium':'50960'}
+        for f in features:
+            if f=='any_lab_available': continue
+            if f.startswith('lab_'): key='lab_'+f.split('_')[1]
+            elif f.startswith('v2_lab_'):
+                name=f[len('v2_lab_'):].rsplit('_',1)[0]
+                key='lab_'+aliases[name] if name in aliases else 'v2_lab_'+name
+            elif f.startswith('v2_vital_'): key=f.rsplit('_',1)[0]
+            elif f in ('anchor_age','v2_age_at_study'): key='anchor_age'
+            else: key=f
+            groups.setdefault(key,[]).append(f)
     names=list(groups); records=[]; vals=[]; rawvals=[]
     for _,row in cohort.iterrows():
         raw=pd.DataFrame([row[features].to_dict()]); prepared=c.prepare(row); pred=float(c.predict(prepared,raw)[0]); c.check(row,pred)
@@ -61,14 +61,15 @@ def main():
             import xgboost as xgb
             contributions=[]
             for fold,_ in prepared:
-                clf = fold.pipe.named_steps['clf']
-                z = fold.pipe.named_steps['prep'].transform(raw[fold.xgb_features])
+                clf=fold.pipe.named_steps['clf']; z=fold.pipe.named_steps['prep'].transform(raw[fold.pipe_features])
                 booster=clf.get_booster(); best=booster.attr('best_iteration'); rounds=(0,int(best)+1) if best is not None else (0,0)
                 dm=xgb.DMatrix(z,feature_names=booster.feature_names); v=booster.predict(dm,pred_contribs=True,iteration_range=rounds)[0]
                 margin=booster.predict(dm,output_margin=True,iteration_range=rounds)[0]
                 if not np.isclose(v.sum(),margin,atol=1e-4): raise ValueError('TreeSHAP additivity failed')
-                aligned = pd.Series(v[:-1], index=fold.xgb_features).reindex(features, fill_value=0)
-                contributions.append(np.r_[aligned.to_numpy(), v[-1]])
+                aligned=np.zeros(len(features)+1)
+                for j,f in enumerate(fold.pipe_features): aligned[features.index(f)]=v[j]
+                aligned[-1]=v[-1]
+                contributions.append(aligned)
             v=np.mean(contributions,axis=0); phi=v[:-1]; base=v[-1]; target=v.sum()
         else:
             bg=c.background
@@ -84,7 +85,7 @@ def main():
                         if enabled>0.5:
                             for col in cols: frame[col]=raw.iloc[0][col]
                     if 'any_lab_available' in features:
-                        missing = [f for f in features if f.startswith('lab_') and f.endswith('_missing')]
+                        missing=[f for f in features if f.startswith('lab_') and f.endswith('_missing')]
                         frame['any_lab_available']=frame[missing].eq(0).any(axis=1).astype(int)
                     result.append(c.predict(prepared,frame).mean())
                 return np.asarray(result)
@@ -114,5 +115,5 @@ def main():
         import plotly.express as px
         px.bar(pd.DataFrame({'feature':labels,'importance':importance}).sort_values('importance'),x='importance',y='feature',orientation='h').write_html(out/'shap_importance.html')
     import json
-    (out/'shap_metadata.json').write_text(json.dumps({'model':a.model,'outcome':a.outcome,'split':a.split,'method':a.method,'unit':unit,'groups':groups,'background_size':a.background_size,'seed':a.seed,'global_studies':int(idx.sum()),'note':'Grouped lab attribution; any_lab_available derived from lab missingness. Images fixed. Development uses held-out fold only.'},indent=2))
+    (out/'shap_metadata.json').write_text(json.dumps({'model':a.model,'outcome':a.outcome,'split':a.split,'method':a.method,'unit':unit,'groups':groups,'background_size':a.background_size,'seed':a.seed,'global_studies':int(idx.sum()),'note':'Grouped clinical variable attribution; original any_lab_available derived from original lab missingness. Images fixed. Development uses held-out fold only.'},indent=2))
 if __name__=='__main__': main()

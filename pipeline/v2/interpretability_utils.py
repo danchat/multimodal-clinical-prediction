@@ -11,14 +11,14 @@ import joblib
 from PIL import Image
 from torchvision import models, transforms
 from torch import nn
-from evaluate_on_test_set import (NAMES, KEYS, BASELINE_FEATURES, EHR_FEATURES,
-    read_test, load_pt, sha256_file, validate_features, EarlyFusion, TriBranch)
+NAMES = ("resnet50", "xgboost", "late_fusion", "early_fusion", "tri_branch")
+KEYS = ["subject_id", "study_id"]
 
 
 def parser(description):
     p = argparse.ArgumentParser(description=description)
-    for name in ('data-dir','evaluation-dir','output-dir','image-checkpoint-dir','ehr-model-dir','early-fusion-dir','tri-branch-dir'):
-        p.add_argument('--'+name, type=Path, required=name in ('data-dir','evaluation-dir','output-dir'))
+    for name in ('data-dir','image-data-dir','evaluation-dir','output-dir','image-checkpoint-dir','ehr-model-dir','early-fusion-dir','tri-branch-dir'):
+        p.add_argument('--'+name, type=Path, required=False)
     p.add_argument('--outcome', choices=['pneumonia','pneumothorax','mortality_48h'], required=True)
     p.add_argument('--model', choices=NAMES, required=True)
     p.add_argument('--split', choices=['test','development'], default='test')
@@ -29,10 +29,24 @@ def parser(description):
     return p
 
 
+def resolve_paths(a, method):
+    repo = Path(__file__).resolve().parents[2]
+    task = 'mortality' if a.outcome == 'mortality_48h' else 'diagnosis'
+    base = repo / 'outputs/v2'
+    a.data_dir = a.data_dir or repo / 'derived/v2' / task
+    a.evaluation_dir = a.evaluation_dir or base / 'test_evaluation' / a.outcome
+    a.image_checkpoint_dir = a.image_checkpoint_dir or repo / 'outputs/shared/image_only' / a.outcome
+    a.early_fusion_dir = a.early_fusion_dir or base / 'early_fusion' / a.outcome
+    a.tri_branch_dir = a.tri_branch_dir or base / 'tri_branch' / a.outcome
+    a.output_dir = a.output_dir or base / 'interpretability' / a.outcome / method / a.model / a.split
+    a.image_data_dir = a.image_data_dir or repo / 'derived/v1' / task
+    a.ehr_model_dir = a.ehr_model_dir or base / 'ehr_only' / a.outcome / 'expanded/regularized'
+
+
 def clean(frame, features):
     frame = frame.copy()
-    if features:
-        frame[features] = frame[features].apply(pd.to_numeric, errors='raise').replace([np.inf, -np.inf], np.nan)
+    for f in features:
+        frame[f] = pd.to_numeric(frame[f], errors='raise').replace([np.inf,-np.inf],np.nan)
     return frame
 
 
@@ -64,11 +78,9 @@ class Context:
         self.meta=json.loads((a.evaluation_dir/'evaluation_metadata.json').read_text())
         if self.meta['outcome'] != a.outcome: raise ValueError('Outcome mismatch')
         self.weight=self.meta['image_weight']; self.threshold=self.meta['threshold']
-        self.n = self.meta['n_folds']
-        original = BASELINE_FEATURES if a.model in ('xgboost', 'late_fusion') else EHR_FEATURES
-        self.features = self.meta.get('feature_schemas', {}).get(a.model, list(original))
-        if a.model == 'resnet50':
-            self.features = []
+        self.n=self.meta['n_folds']
+        import evaluate_on_test_set as evaluator
+        self.evaluator = evaluator
         # New evaluation metadata lists selected models; older outputs list them in metrics.
         available = self.meta.get('models')
         if available is None:
@@ -76,13 +88,16 @@ class Context:
         if a.model not in available:
             raise ValueError(f'Model {a.model!r} was not evaluated for {a.outcome}. Available models: {", ".join(available)}')
         validate_artifacts(a, self.n)
-        self.images,self.studies,paths=read_test(a.data_dir,a.outcome,check_image_files=a.model!='xgboost')
+        kwargs = {'check_image_files': a.model != 'xgboost'}
+        self.images,self.studies,paths=evaluator.read_test(a.data_dir,a.outcome,a.image_data_dir,**kwargs)
+        self.features=list(evaluator.ehr_features(a.data_dir,self.studies))
+        if len(self.features)!=176: raise ValueError('Expected 176 features')
+        if a.model in ('xgboost','late_fusion'):
+            if json.loads((a.ehr_model_dir/'feature_names.json').read_text()) != self.features:
+                raise ValueError('XGBoost schema mismatch')
         for path,key in zip(paths,['test_image_parquet_sha256','test_study_parquet_sha256']):
-            if sha256_file(path)!=self.meta[key]: raise ValueError('Dataset differs from evaluation')
-        if self.features:
-            validate_features(self.studies, self.features, a.evaluation_dir)
-        all_studies = clean(pd.read_parquet(paths[1]), self.features)
-        self.background = all_studies[all_studies.split.ne('test')]
+            if self.evaluator.sha256_file(path)!=self.meta[key]: raise ValueError('Dataset differs from evaluation')
+        all_studies=clean(pd.read_parquet(paths[1]), self.features); self.background=all_studies[all_studies.split.ne('test')]
         if a.split=='development':
             self.studies=self.background.copy(); self.images=pd.read_parquet(paths[0]); self.images=self.images[self.images.split.ne('test')]
             # Development explanations use only the held-out fold for each study.
@@ -143,36 +158,23 @@ class Fold:
         self.encoder=self.head=self.pipe=self.prep=None
         if self.name!='xgboost':
             path=a.image_checkpoint_dir/f'{a.outcome}_fold{k}_best.pt'
-            ck=load_pt(path,self.device,a.outcome,k)
-            if sha256_file(path)!=c.meta['fold_provenance'][k]['resnet_sha256']: raise ValueError('Image checkpoint differs from evaluation')
+            ck=c.evaluator.load_pt(path,self.device,a.outcome,k)
+            if c.evaluator.sha256_file(path)!=c.meta['fold_provenance'][k]['resnet_sha256']: raise ValueError('Image checkpoint differs from evaluation')
             self.encoder=models.resnet50(weights=None); self.encoder.fc=nn.Linear(self.encoder.fc.in_features,1)
             self.encoder.load_state_dict(ck['state_dict']); self.encoder.to(self.device).eval().requires_grad_(False)
         if self.name in ('xgboost','late_fusion'):
-            model_path = a.ehr_model_dir / f'fold_{k}_model.joblib'
-            expected_hash = c.meta['fold_provenance'][k].get('xgboost_sha256')
-            if expected_hash and sha256_file(model_path) != expected_hash:
-                raise ValueError('XGBoost model differs from evaluation')
-            self.pipe = joblib.load(model_path)
-            self.xgb_features = list(getattr(self.pipe, 'feature_names_in_', c.features))
-            validate_features(c.studies, self.xgb_features, model_path)
-            if self.xgb_features != [feature for feature in c.features if feature in self.xgb_features]:
-                raise ValueError('XGBoost feature schema differs from evaluation')
+            self.pipe=joblib.load(a.ehr_model_dir/f'fold_{k}_model.joblib')
+            self.pipe_features=list(self.pipe.feature_names_in_)
+            if not self.pipe_features or self.pipe_features != [f for f in c.features if f in self.pipe_features]:
+                raise ValueError('Fold XGBoost schema mismatch')
         if self.name in ('early_fusion','tri_branch'):
             directory=a.early_fusion_dir if self.name=='early_fusion' else a.tri_branch_dir
-            ckpt_path = directory / f'fold_{k}_best.pt'
-            prep_path = directory / f'fold_{k}_ehr_preprocessor.joblib'
-            expected = c.meta['fold_provenance'][k].get(self.name)
-            if expected and (sha256_file(ckpt_path) != expected['checkpoint_sha256']
-                             or sha256_file(prep_path) != expected['preprocessor_sha256']):
-                raise ValueError('Fusion artifacts differ from evaluation')
-            ck = load_pt(ckpt_path, self.device, a.outcome, k)
-            if ck['image_checkpoint_sha256'] != sha256_file(path) or list(ck['feature_names']) != c.features:
-                raise ValueError('Fusion checkpoint mismatch')
-            self.prep = joblib.load(prep_path)
-            if list(self.prep['features']) != c.features:
-                raise ValueError('Preprocessor schema mismatch')
-            self.encoder.fc = nn.Identity()
-            self.head = (EarlyFusion if self.name == 'early_fusion' else TriBranch)(len(c.features)).to(self.device)
+            ck=c.evaluator.load_pt(directory/f'fold_{k}_best.pt',self.device,a.outcome,k)
+            if ck['image_checkpoint_sha256']!=c.evaluator.sha256_file(path) or list(ck['feature_names'])!=list(c.features): raise ValueError('Fusion checkpoint mismatch')
+            self.prep=joblib.load(directory/f'fold_{k}_ehr_preprocessor.joblib')
+            if list(self.prep['features'])!=list(c.features): raise ValueError('Preprocessor schema mismatch')
+            self.encoder.fc=nn.Identity()
+            self.head=(c.evaluator.EarlyFusion if self.name=='early_fusion' else c.evaluator.TriBranch)(len(c.features)).to(self.device)
             self.head.load_state_dict(ck['state_dict']); self.head.eval().requires_grad_(False)
 
     def ehr(self,raw):
@@ -193,7 +195,7 @@ class Fold:
         with torch.no_grad():
             if self.name=='resnet50': return np.repeat(img.item(),len(raw))
             if self.pipe is not None:
-                p=self.pipe.predict_proba(raw[self.xgb_features])[:,1]
+                p=self.pipe.predict_proba(raw[self.pipe_features])[:,1]
                 return p if self.name=='xgboost' else self.c.weight*img.item()+(1-self.c.weight)*p
             return self.neural(img,self.ehr(raw)).cpu().numpy()
 
@@ -204,7 +206,7 @@ class Fold:
             with torch.enable_grad():
                 img=self.image_output(x.detach().requires_grad_(True))
                 if self.head is not None: p=self.neural(img,self.ehr(raw))[0]
-                elif self.name=='late_fusion': p=self.c.weight*img+(1-self.c.weight)*float(self.pipe.predict_proba(raw[self.xgb_features])[0,1])
+                elif self.name=='late_fusion': p=self.c.weight*img+(1-self.c.weight)*float(self.pipe.predict_proba(raw[self.pipe_features])[0,1])
                 else: p=img
                 act=saved[0]; grad=torch.autograd.grad(p,act)[0]
                 heat=(grad.mean((2,3),keepdim=True)*act).sum(1).relu()

@@ -1,6 +1,6 @@
 """Shared inference for attribution. Trusted local checkpoints only; no fitting.
 
-Keep in the same directory as generate_shap.py and generate_grad_cam.py. Run with --help for usage.
+Keep in the same directory as generate_shap.py and evaluate_on_test_set.py. Run with --help for usage.
 """
 import argparse, json
 from pathlib import Path
@@ -18,7 +18,7 @@ from evaluate_on_test_set import (NAMES, KEYS, BASELINE_FEATURES, EHR_FEATURES,
 def parser(description):
     p = argparse.ArgumentParser(description=description)
     for name in ('data-dir','evaluation-dir','output-dir','image-checkpoint-dir','ehr-model-dir','early-fusion-dir','tri-branch-dir'):
-        p.add_argument('--'+name, type=Path, required=name in ('data-dir','evaluation-dir','output-dir'))
+        p.add_argument('--'+name, type=Path, required=False)
     p.add_argument('--outcome', choices=['pneumonia','pneumothorax','mortality_48h'], required=True)
     p.add_argument('--model', choices=NAMES, required=True)
     p.add_argument('--split', choices=['test','development'], default='test')
@@ -27,6 +27,20 @@ def parser(description):
     p.add_argument('--case-manifest', type=Path)
     p.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
     return p
+
+
+def resolve_paths(a, method):
+    repo = Path(__file__).resolve().parents[2]
+    task = 'mortality' if a.outcome == 'mortality_48h' else 'diagnosis'
+    base = repo / 'outputs/v1'
+    a.data_dir = a.data_dir or repo / 'derived/v1' / task
+    a.evaluation_dir = a.evaluation_dir or base / 'test_evaluation' / a.outcome
+    a.image_checkpoint_dir = a.image_checkpoint_dir or repo / 'outputs/shared/image_only' / a.outcome
+    a.early_fusion_dir = a.early_fusion_dir or base / 'early_fusion' / a.outcome
+    a.tri_branch_dir = a.tri_branch_dir or base / 'tri_branch' / a.outcome
+    a.output_dir = a.output_dir or base / 'interpretability' / a.outcome / method / a.model / a.split
+    config = 'baseline' if task == 'mortality' else 'tuned'
+    a.ehr_model_dir = a.ehr_model_dir or base / 'ehr_only' / a.outcome / config
 
 
 def clean(frame):

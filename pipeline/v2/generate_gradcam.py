@@ -2,11 +2,11 @@
 """Positive-class probability Grad-CAM for the selected image-capable model.
 
 Example usage:
-python generate_gradcam.py \
+python generate_gradcam_v2.py \
   --outcome pneumonia \
   --model tri_branch \
   --split test \
-  --data-dir derived/multimodal \
+  --data-dir derived/multimodal_v2 --image-data-dir derived/multimodal \
   --evaluation-dir outputs/test_evaluation/pneumonia \
   --image-checkpoint-dir outputs/resnet50_pneumonia \
   --tri-branch-dir outputs/tri_branch_pneumonia \
@@ -14,7 +14,7 @@ python generate_gradcam.py \
   --case-manifest outputs/interpretability/pneumonia/shap/case_manifest.csv \
   --save-fold-maps
 """
-from interpretability_utils import Context, parser, KEYS
+from interpretability_utils import Context, parser, KEYS, resolve_paths
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -23,7 +23,7 @@ import matplotlib.pyplot as plt
 import json
 
 def main():
-    p=parser(__doc__); p.add_argument('--save-fold-maps',action='store_true'); a=p.parse_args()
+    p=parser(__doc__); p.add_argument('--save-fold-maps',action='store_true'); a=p.parse_args(); resolve_paths(a, "gradcam")
     if a.model=='xgboost': p.error('XGBoost has no image input')
     if a.cases_per_category<1: p.error('Case count must be positive')
     c=Context(a); cases=c.cases(); records=[]

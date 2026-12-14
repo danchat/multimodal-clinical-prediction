@@ -17,7 +17,7 @@ python generate_shap.py \
   --permutations 5 \
   --plotly
 """
-from interpretability_utils import Context, parser, KEYS
+from interpretability_utils import Context, parser, KEYS, resolve_paths
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -31,7 +31,7 @@ def friendly(f):
     return {'anchor_age':'Age','gender':'Sex (M=1, F=0)','any_lab_available':'Any lab available'}.get(f,f)
 
 def main():
-    p=parser(__doc__); p.add_argument('--method',choices=['permutation','tree'],default='permutation'); p.add_argument('--top',type=int,default=15); p.add_argument('--samples',type=int,default=100); p.add_argument('--background-size',type=int,default=20); p.add_argument('--permutations',type=int,default=5); p.add_argument('--plotly',action='store_true'); a=p.parse_args()
+    p=parser(__doc__); p.add_argument('--method',choices=['permutation','tree'],default='permutation'); p.add_argument('--top',type=int,default=15); p.add_argument('--samples',type=int,default=100); p.add_argument('--background-size',type=int,default=20); p.add_argument('--permutations',type=int,default=5); p.add_argument('--plotly',action='store_true'); a=p.parse_args(); resolve_paths(a, "shap")
     if a.model=='resnet50': p.error('ResNet50 has no EHR input')
     if a.method=='tree' and a.model!='xgboost': p.error('Native TreeSHAP only supports XGBoost')
     if min(a.samples,a.background_size,a.permutations,a.top,a.cases_per_category)<1: p.error('Counts must be positive')
