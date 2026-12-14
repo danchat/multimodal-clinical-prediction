@@ -15,6 +15,7 @@ dependencies:
   - matplotlib
   - pillow
   - tqdm
+  - scikit-image=0.26.0
   - pip:
       - xgboost==3.2.0
       - shap==0.51.0
