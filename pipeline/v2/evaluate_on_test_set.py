@@ -85,7 +85,7 @@ def image_probabilities(image, path, outcome, fold, batch_size, workers, device)
     model.fc = nn.Linear(model.fc.in_features, 1)
     model.load_state_dict(checkpoint['state_dict'], strict=True)
     model = model.to(device).eval()
-    from train_image_only import transforms as image_transforms
+    from pipeline.v1.train_image_only import transforms as image_transforms
     transform = image_transforms.Compose([
         image_transforms.Resize(256), image_transforms.CenterCrop(224),
         image_transforms.ToTensor(), image_transforms.Normalize([.485,.456,.406],[.229,.224,.225])])
