@@ -119,10 +119,6 @@ cluster.
 
 The repository retains multiple experimental pipelines:
 
-- Initial pneumonia experiments in `scripts/` and `jobs/`.
-- Pneumonia experiments in `Sam-Scripts/`.
-- Mortality experiments in `Sam-Scripts/mortality/`.
-
 Both V1 and V2 implementations are retained to document the
 development of the experimental methodology and support
 comparisons between feature configurations.
