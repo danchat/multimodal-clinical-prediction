@@ -196,13 +196,13 @@ def main():
     ap.add_argument('--outcome', choices=['pneumonia','pneumothorax','mortality_48h'], required=True)
     ap.add_argument('--models', nargs='+', choices=NAMES, default=list(NAMES),
                     help='Models to evaluate (default: all five)')
-    ap.add_argument('--data-dir', type=Path, required=True)
+    ap.add_argument('--data-dir', type=Path)
     ap.add_argument('--image-checkpoint-dir', type=Path)
     ap.add_argument('--ehr-model-dir', type=Path,
                     help='Directory containing fold_0_model.joblib through fold_4_model.joblib')
     ap.add_argument('--early-fusion-dir', type=Path)
     ap.add_argument('--tri-branch-dir', type=Path)
-    ap.add_argument('--output-dir', type=Path, required=True)
+    ap.add_argument('--output-dir', type=Path)
     ap.add_argument('--embedding-cache-dir', type=Path, default=None)
     ap.add_argument('--folds', type=int, default=5)
     ap.add_argument('--batch-size', type=int, default=32)
@@ -212,6 +212,15 @@ def main():
     ap.add_argument('--bootstrap-samples', type=int, default=1000)
     ap.add_argument('--seed', type=int, default=42)
     args = ap.parse_args()
+    repo = Path(__file__).resolve().parents[2]
+    task = 'mortality' if args.outcome == 'mortality_48h' else 'diagnosis'
+    args.data_dir = args.data_dir or repo / 'derived/v1' / task
+    args.image_checkpoint_dir = args.image_checkpoint_dir or repo / 'outputs/shared/image_only' / args.outcome
+    args.early_fusion_dir = args.early_fusion_dir or repo / 'outputs/v1/early_fusion' / args.outcome
+    args.tri_branch_dir = args.tri_branch_dir or repo / 'outputs/v1/tri_branch' / args.outcome
+    args.output_dir = args.output_dir or repo / 'outputs/v1/test_evaluation' / args.outcome
+    config = 'baseline' if task == 'mortality' else 'tuned'
+    args.ehr_model_dir = args.ehr_model_dir or repo / 'outputs/v1/ehr_only' / args.outcome / config
     if args.folds < 2 or args.batch_size < 1 or args.workers < 0 or args.bootstrap_samples < 0:
         ap.error('Invalid folds, batch size, workers or bootstrap count')
     if not 0 <= args.image_weight <= 1 or not 0 <= args.threshold <= 1:

@@ -1,32 +1,7 @@
 #!/usr/bin/env python3
-"""Evaluate selected saved CV model ensembles on the untouched official MIMIC-CXR test set.
-
-No fitting, training, or test-label-based model/threshold selection is performed.
-Model artifacts select the EHR schema. For expanded XGBoost, point --ehr-model-dir
-to <training-output>/expanded/<config>. The fusion directories can use either
-feature set in the same evaluation.
-
-Example usage:
-python evaluate_on_test_set.py \
-  --outcome pneumonia \
-  --data-dir derived/multimodal \
-  --image-checkpoint-dir outputs/resnet50_pneumonia \
-  --ehr-model-dir outputs/xgboost_pneumonia/expanded/tuned \
-  --early-fusion-dir outputs/early_fusion_pneumonia \
-  --tri-branch-dir outputs/tri_branch_pneumonia \
-  --output-dir outputs/test_evaluation/pneumonia \
-  --embedding-cache-dir derived/embedding_cache
-
-Select only a subset of models:
-python evaluate_on_test_set.py \
-    --outcome mortality_48h \
-    --models resnet50 xgboost tri_branch \
-    --data-dir derived/mortality \
-    --image-checkpoint-dir outputs/image_only/mortality_48h \
-    --ehr-model-dir outputs/xgboost_mortality_48h/expanded/baseline \
-    --tri-branch-dir outputs/tri_branch_mortality_48h \
-    --output-dir outputs/test_evaluation/mortality_48h \
-    --embedding-cache-dir derived/embedding_cache
+"""Evaluate saved V2 CV ensembles on the official test set.
+Uses expanded EHR studies and original image manifests; no fitting or selection.
+Requires sibling v1 training modules and V2 fusion modules.
 """
 from __future__ import annotations
 import argparse
@@ -44,9 +19,10 @@ from torch import nn
 from torch.utils.data import DataLoader
 from torchvision import models
 
-from train_image_only import CXRDataset
-from build_ehr_features import BASELINE_FEATURES, EXPANDED_FEATURES
-from early_fusion import (KEYS, EHR_FEATURES, EMBEDDING_DIM, EarlyFusion, Images,
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from pipeline.v1.train_image_only import CXRDataset
+from early_fusion import (KEYS, ehr_features, EMBEDDING_DIM, EarlyFusion, Images,
                           image_embeddings, cached_image_embeddings,
                           image_manifest_hash, sha256_file)
 from train_tri_branch import TriBranch, probabilities_from_logits
@@ -54,12 +30,13 @@ from train_tri_branch import TriBranch, probabilities_from_logits
 NAMES = ('resnet50', 'xgboost', 'late_fusion', 'early_fusion', 'tri_branch')
 
 
-def read_test(data_dir, outcome, check_image_files=True):
-    image_path = data_dir / f'multimodal_{outcome}_images.parquet'
+def read_test(data_dir, outcome, image_data_dir, check_image_files=True):
+    image_path = image_data_dir / f'multimodal_{outcome}_images.parquet'
     study_path = data_dir / f'multimodal_{outcome}_studies.parquet'
     image, study = pd.read_parquet(image_path), pd.read_parquet(study_path)
+    features = ehr_features(data_dir, study)
     required_img = set(KEYS + ['dicom_id', 'image_path', 'split', 'cv_fold', outcome])
-    required_study = set(KEYS + ['split', 'cv_fold', outcome] + list(EHR_FEATURES))
+    required_study = set(KEYS + ['split', 'cv_fold', outcome] + list(features))
     for name, frame, required in [('images', image, required_img), ('studies', study, required_study)]:
         if missing := required - set(frame.columns):
             raise ValueError(f'{name} missing fields: {sorted(missing)}')
@@ -86,8 +63,8 @@ def read_test(data_dir, outcome, check_image_files=True):
     for col in ['split', 'cv_fold', outcome]:
         if not check[f'{col}_image'].eq(check[f'{col}_study']).all():
             raise ValueError(f'Test image/study mismatch: {col}')
-    features = EHR_FEATURES + [f for f in EXPANDED_FEATURES if f in study]
-    study[features] = study[features].apply(pd.to_numeric, errors='raise').replace([np.inf, -np.inf], np.nan)
+    for col in features:
+        study[col] = pd.to_numeric(study[col], errors='raise').replace([np.inf, -np.inf], np.nan)
     if check_image_files and not image.image_path.map(lambda p: Path(p).is_file()).all():
         raise FileNotFoundError('Some test image files do not exist')
     return image.sort_values(KEYS + ['dicom_id']).reset_index(drop=True), study.sort_values(KEYS).reset_index(drop=True), (image_path, study_path)
@@ -138,17 +115,11 @@ def align(studies, frame, column):
     return values
 
 
-def validate_features(studies, features, artifact):
-    allowed = set(EHR_FEATURES + EXPANDED_FEATURES)
-    if not features or len(features) != len(set(features)) or set(features) - (allowed & set(studies.columns)):
-        raise ValueError(f'Invalid or unavailable EHR feature schema: {artifact}')
-
-
 def preprocess(studies, path, features):
     payload = joblib.load(path)
-    if list(payload['features']) != features:
-        raise ValueError(f'Preprocessor feature order mismatch: {path}')
-    return payload['scaler'].transform(payload['imputer'].transform(studies[features])).astype(np.float32)
+    if list(payload['features']) != list(features):
+        raise ValueError(f'Fusion EHR feature schema mismatch: {path}')
+    return payload['scaler'].transform(payload['imputer'].transform(studies[list(features)])).astype(np.float32)
 
 
 def fusion_predict(model, img, ehr, batch_size, device, tnf=False):
@@ -203,13 +174,14 @@ def main():
     ap.add_argument('--outcome', choices=['pneumonia','pneumothorax','mortality_48h'], required=True)
     ap.add_argument('--models', nargs='+', choices=NAMES, default=list(NAMES),
                     help='Models to evaluate (default: all five)')
-    ap.add_argument('--data-dir', type=Path, required=True)
+    ap.add_argument('--data-dir', type=Path)
+    ap.add_argument('--image-data-dir', type=Path)
     ap.add_argument('--image-checkpoint-dir', type=Path)
     ap.add_argument('--ehr-model-dir', type=Path,
                     help='Directory containing fold_0_model.joblib through fold_4_model.joblib')
     ap.add_argument('--early-fusion-dir', type=Path)
     ap.add_argument('--tri-branch-dir', type=Path)
-    ap.add_argument('--output-dir', type=Path, required=True)
+    ap.add_argument('--output-dir', type=Path)
     ap.add_argument('--embedding-cache-dir', type=Path, default=None)
     ap.add_argument('--folds', type=int, default=5)
     ap.add_argument('--batch-size', type=int, default=32)
@@ -219,6 +191,15 @@ def main():
     ap.add_argument('--bootstrap-samples', type=int, default=1000)
     ap.add_argument('--seed', type=int, default=42)
     args = ap.parse_args()
+    repo = Path(__file__).resolve().parents[2]
+    task = 'mortality' if args.outcome == 'mortality_48h' else 'diagnosis'
+    args.data_dir = args.data_dir or repo / 'derived/v2' / task
+    args.image_checkpoint_dir = args.image_checkpoint_dir or repo / 'outputs/shared/image_only' / args.outcome
+    args.early_fusion_dir = args.early_fusion_dir or repo / 'outputs/v2/early_fusion' / args.outcome
+    args.tri_branch_dir = args.tri_branch_dir or repo / 'outputs/v2/tri_branch' / args.outcome
+    args.output_dir = args.output_dir or repo / 'outputs/v2/test_evaluation' / args.outcome
+    args.image_data_dir = args.image_data_dir or repo / 'derived/v1' / task
+    args.ehr_model_dir = args.ehr_model_dir or repo / 'outputs/v2/ehr_only' / args.outcome / 'expanded/regularized'
     if args.folds < 2 or args.batch_size < 1 or args.workers < 0 or args.bootstrap_samples < 0:
         ap.error('Invalid folds, batch size, workers or bootstrap count')
     if not 0 <= args.image_weight <= 1 or not 0 <= args.threshold <= 1:
@@ -252,15 +233,10 @@ def main():
         ap.error('Missing required model artifacts:\n' + '\n'.join(missing))
     print(f'Evaluating: {", ".join(selected)}', flush=True)
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-    image, studies, paths = read_test(args.data_dir, args.outcome, check_image_files=need_image)
-    feature_schemas = {}
-    if need_xgb:
-        schema_path = args.ehr_model_dir / 'feature_names.json'
-        xgb_schema = json.loads(schema_path.read_text()) if schema_path.is_file() else list(BASELINE_FEATURES)
-        validate_features(studies, xgb_schema, schema_path)
-        feature_schemas['xgboost'] = xgb_schema
-        if 'late_fusion' in selected:
-            feature_schemas['late_fusion'] = xgb_schema
+    image, studies, paths = read_test(args.data_dir, args.outcome, args.image_data_dir, check_image_files=need_image)
+    features = ehr_features(args.data_dir, studies)
+    if need_xgb and json.loads((args.ehr_model_dir / "feature_names.json").read_text()) != features:
+        raise ValueError("Expanded XGBoost feature schema mismatch")
     y = studies[args.outcome].to_numpy(dtype=int)
     if np.unique(y).size != 2: raise ValueError('Test cohort must contain both classes')
     output = studies[KEYS].copy()
@@ -285,15 +261,13 @@ def main():
         if need_xgb:
             xgb_path = args.ehr_model_dir / f'fold_{fold}_model.joblib'
             xgb = joblib.load(xgb_path)
-            xgb_features = list(getattr(xgb, 'feature_names_in_', xgb_schema))
-            validate_features(studies, xgb_features, xgb_path)
-            if xgb_features != [feature for feature in xgb_schema if feature in xgb_features]:
+            xgb_features = list(xgb.feature_names_in_)
+            if not xgb_features or xgb_features != [c for c in features if c in xgb_features]:
                 raise ValueError(f'XGBoost feature schema mismatch: {xgb_path}')
             xgb_p = xgb.predict_proba(studies[xgb_features])[:,1]
             if len(xgb_p) != len(studies): raise ValueError('XGBoost prediction count mismatch')
             collected['xgboost'].append(xgb_p)
             fold_info['xgboost_model'] = str(xgb_path)
-            fold_info['xgboost_sha256'] = sha256_file(xgb_path)
         if need_embeddings:
             pooled, emb_cols, status = cached_image_embeddings(
                 image, image_ckpt, fold,
@@ -302,7 +276,7 @@ def main():
             joined = studies[KEYS].merge(pooled, on=KEYS, how='left', validate='one_to_one')
             if len(pooled) != len(studies) or joined[emb_cols].isna().any().any():
                 raise ValueError('Missing or duplicate study embeddings')
-            img = joined[emb_cols].to_numpy(dtype=np.float32, copy=True)
+            img = joined[emb_cols].to_numpy(dtype=np.float32)
             fold_info['embedding_cache'] = status
             for name, directory, klass, tnf in (
                 ('early_fusion', args.early_fusion_dir, EarlyFusion, False),
@@ -311,16 +285,11 @@ def main():
                     continue
                 ckpt_path = directory / f'fold_{fold}_best.pt'
                 ckpt = load_pt(ckpt_path, device, args.outcome, fold)
-                features = list(ckpt.get('feature_names', []))
-                validate_features(studies, features, ckpt_path)
-                if feature_schemas.setdefault(name, features) != features:
+                if list(ckpt.get('feature_names', [])) != list(features):
                     raise ValueError(f'Fusion checkpoint feature mismatch: {ckpt_path}')
                 if ckpt.get('image_checkpoint_sha256') != sha256_file(image_ckpt):
                     raise ValueError(f'Fusion checkpoint was trained with a different ResNet50: {ckpt_path}')
-                prep_path = directory / f'fold_{fold}_ehr_preprocessor.joblib'
-                ehr = preprocess(studies, prep_path, features)
-                fold_info[name] = {'checkpoint_sha256': sha256_file(ckpt_path),
-                                   'preprocessor_sha256': sha256_file(prep_path)}
+                ehr = preprocess(studies, directory / f'fold_{fold}_ehr_preprocessor.joblib', features)
                 model = klass(len(features)).to(device)
                 model.load_state_dict(ckpt['state_dict'], strict=True)
                 p = fusion_predict(model, img, ehr, args.batch_size, device, tnf=tnf)
@@ -368,7 +337,6 @@ def main():
         'inference':f'mean of {args.folds} fold checkpoint probabilities; no training',
         'study_pooling':'mean of per-image ResNet50 probabilities; mean of image embeddings for fusion',
         'fold_provenance':provenance,
-        'feature_schemas':feature_schemas,
         'warning':'No test-label-based selection. Set threshold and late-fusion weight from development data.',
     },indent=2)+'\n')
     print(metrics[['model','auroc','auprc','precision','recall','f1']].to_string(index=False))

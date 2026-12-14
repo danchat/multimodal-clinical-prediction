@@ -334,8 +334,8 @@ def tnf_plots(item, directory, plt, go, backend, dpi, outcome):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--evaluation-dir',type=Path,required=True)
-    parser.add_argument('--output-dir',type=Path,required=True)
+    parser.add_argument('--evaluation-dir',type=Path)
+    parser.add_argument('--output-dir',type=Path)
     parser.add_argument('--backend',choices=('matplotlib','plotly','both'),default='both')
     parser.add_argument('--dpi',type=int,default=300,
                        help='Stands for dots per inch. Controls resolution of figures saved by Matplotlib.')
@@ -347,6 +347,9 @@ def main():
     parser.add_argument('--selected-model-mortality_48h', '--selected-model-mortality-48h', choices=MODELS, default=None,
                         help='Model selected using development data; enables threshold figures for mortality')
     args=parser.parse_args()
+    repo = Path(__file__).resolve().parents[2]
+    args.evaluation_dir = args.evaluation_dir or repo / 'outputs/v2/test_evaluation'
+    args.output_dir = args.output_dir or repo / 'outputs/v2/figures'
     if args.dpi<50 or args.calibration_bins<2: parser.error('dpi must be >=50 and calibration-bins >=2')
     import matplotlib
     matplotlib.use('Agg')
