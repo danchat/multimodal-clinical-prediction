@@ -81,21 +81,16 @@ explainability outputs are excluded from this repository.
 ├── .gitignore
 ├── environment.yml
 ├── requirements-frozen.txt
-├── scripts/
-│   └── Initial pneumonia experiment scripts
-├── jobs/
-│   └── Initial pneumonia SLURM jobs
-└── Sam-Scripts/
-    ├── Diagnostic model scripts (V1 and V2)
-    ├── jobs/
-    │   └── Diagnostic model SLURM jobs
-    └── mortality/
-        ├── v1/
-        │   └── Original mortality experiments
-        ├── v2/
-        │   └── Expanded mortality experiments
-        └── jobs/
-            └── Mortality SLURM jobs
+├── fairness_analysis/
+│   └── fairness/
+|   └── jobs/
+|   └── race_mappings/
+├── pipeline/
+│   └── v1/
+│   └── v1/
+├── tests/
+├── visuals/
+
 ```
 
 The repository preserves the current research directory structure
