@@ -11,12 +11,11 @@ This is an adaptation, not a reproduction of the published architecture.
 Caution: fold-specific image checkpoints were selected using the same validation
 folds used here for fusion checkpoint selection. OOF results are developmental.
 
-Expanded EHR is used by default. Pass --feature-set original for the baseline schema.
-
 Example usage:
     python train_tri_branch.py \
         --outcome mortality_48h \
-        --data-dir derived/mortality \
+        --data-dir derived/mortality_v2 \
+        --image-data-dir derived/mortality \
         --image-checkpoint-dir outputs/image_only/mortality_48h \
         --output-dir outputs/tri_branch_mortality_48h \
         --embedding-cache-dir derived/embedding_cache
@@ -37,7 +36,7 @@ from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 
 from early_fusion import (
-    KEYS, EMBEDDING_DIM, EXTRACTION_SPEC,
+    KEYS, EHR_DIM, EMBEDDING_DIM, EXTRACTION_SPEC,
     cached_image_embeddings, image_manifest_hash, load_data, metric,
     seed_all, sha256_file,
 )
@@ -54,7 +53,7 @@ VALIDATION_NOTE = (
 class TriBranch(nn.Module):
     """Independent image, EHR, and joint prediction heads on fixed inputs."""
 
-    def __init__(self, ehr_dim: int = 43):
+    def __init__(self, ehr_dim: int = EHR_DIM):
         super().__init__()
         self.image_head = nn.Sequential(
             nn.Linear(EMBEDDING_DIM, 64), nn.ReLU(), nn.Dropout(0.3),
@@ -99,11 +98,11 @@ def evaluate(model, image, ehr, batch_size, device):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--feature-set', choices=['original', 'expanded'], default='expanded')
     parser.add_argument('--outcome', choices=['pneumonia', 'pneumothorax', 'mortality_48h'], required=True)
-    parser.add_argument('--data-dir', type=Path, required=True)
-    parser.add_argument('--image-checkpoint-dir', type=Path, required=True)
-    parser.add_argument('--output-dir', type=Path, required=True)
+    parser.add_argument('--data-dir', type=Path, default=None)
+    parser.add_argument('--image-data-dir', type=Path, default=None)
+    parser.add_argument('--image-checkpoint-dir', type=Path, default=None)
+    parser.add_argument('--output-dir', type=Path, default=None)
     parser.add_argument('--embedding-cache-dir', type=Path, default=None)
     parser.add_argument('--folds', type=int, default=5)
     parser.add_argument('--epochs', type=int, default=60)
@@ -116,6 +115,12 @@ def main():
     parser.add_argument('--ehr-loss-weight', type=float, default=0.1)
     parser.add_argument('--joint-loss-weight', type=float, default=0.8)
     args = parser.parse_args()
+    repo = Path(__file__).resolve().parents[2]
+    task = "mortality" if args.outcome == "mortality_48h" else "diagnosis"
+    args.data_dir = args.data_dir or repo / "derived/v2" / task
+    args.image_checkpoint_dir = args.image_checkpoint_dir or repo / "outputs/shared/image_only" / args.outcome
+    args.output_dir = args.output_dir or repo / "outputs/v2/tri_branch" / args.outcome
+    args.image_data_dir = args.image_data_dir or repo / "derived/v1" / task
     if args.folds < 2 or args.epochs < 1 or args.patience < 1 or args.batch_size < 1:
         parser.error('folds>=2, epochs>=1, patience>=1, batch-size>=1 required')
     if args.lr <= 0 or args.workers < 0:
@@ -127,10 +132,12 @@ def main():
     # Keep weights as specified, rather than silently renormalizing them.
     args.output_dir.mkdir(parents=True, exist_ok=True)
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-    images, studies, features = load_data(args.data_dir, args.outcome, args.folds, args.feature_set)
+    images, studies, features = load_data(args.data_dir, args.outcome, args.folds, args.image_data_dir)
+    if len(features) != EHR_DIM:
+        raise ValueError('TNF and early fusion must use identical 176-feature EHR schema')
     manifest_hash = image_manifest_hash(images)
     hashes = {
-        'image_parquet_sha256': sha256_file(args.data_dir / f'multimodal_{args.outcome}_images.parquet'),
+        'image_parquet_sha256': sha256_file(args.image_data_dir / f'multimodal_{args.outcome}_images.parquet'),
         'study_parquet_sha256': sha256_file(args.data_dir / f'multimodal_{args.outcome}_studies.parquet'),
         'image_manifest_sha256': manifest_hash,
     }
@@ -163,8 +170,8 @@ def main():
         ehr_va = scaler.transform(imputer.transform(val[features])).astype(np.float32)
         joblib.dump({'imputer': imputer, 'scaler': scaler, 'features': features},
                     args.output_dir / f'fold_{fold}_ehr_preprocessor.joblib')
-        img_tr = train[emb_cols].to_numpy(dtype=np.float32, copy=True)
-        img_va = val[emb_cols].to_numpy(dtype=np.float32, copy=True)
+        img_tr = train[emb_cols].to_numpy(dtype=np.float32)
+        img_va = val[emb_cols].to_numpy(dtype=np.float32)
         y_tr = train[args.outcome].to_numpy(dtype=np.float32)
         y_va = val[args.outcome].to_numpy(dtype=np.float32)
         loader = DataLoader(TensorDataset(torch.from_numpy(img_tr),

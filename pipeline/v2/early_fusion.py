@@ -9,12 +9,11 @@ on that fold's training studies only. Outputs study-level OOF probabilities.
 Note: Image embeddings for training studies are in-sample to the frozen ResNet50;
 validation embeddings come from an encoder trained without validation patients.
 
-Expanded EHR is used by default. Pass --feature-set original for the baseline schema.
-
 Example usage:
     python early_fusion.py \
         --outcome mortality_48h \
-        --data-dir derived/mortality \
+        --data-dir derived/mortality_v2 \
+        --image-data-dir derived/mortality \
         --image-checkpoint-dir outputs/image_only/mortality_48h \
         --output-dir outputs/early_fusion_mortality_48h \
         --embedding-cache-dir derived/embedding_cache
@@ -38,9 +37,27 @@ from torch import nn
 from torch.utils.data import Dataset, DataLoader, TensorDataset
 from torchvision import models, transforms
 
-from build_ehr_features import EHR_FEATURES, expanded_ehr_features
-
 KEYS = ['subject_id', 'study_id']
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from pipeline.v1.train_ehr_only import BASELINE_FEATURES
+
+EHR_DIM = 176
+
+
+def ehr_features(data_dir, study):
+    # Match the expanded feature order in train_ehr_only_v2.py exactly.
+    features = list(BASELINE_FEATURES)
+    features += [c for c in study.columns if c.startswith('lab_') and c.endswith('_missing')]
+    features += ['any_lab_available']
+    features += json.loads((data_dir / 'added_features.json').read_text())
+    if len(features) != EHR_DIM or len(set(features)) != EHR_DIM:
+        raise ValueError('Expected 176 unique expanded EHR features')
+    if missing := set(features) - set(study.columns):
+        raise ValueError(f'Missing expanded EHR features: {sorted(missing)}')
+    return features
+
+
 EMBEDDING_DIM = 2048
 EXTRACTION_SPEC = {
     'encoder': 'resnet50_fc_identity', 'embedding_dim': EMBEDDING_DIM,
@@ -138,8 +155,8 @@ class EarlyFusion(nn.Module):
         return self.head(torch.cat([image_embedding, self.ehr_encoder(ehr)], dim=1)).squeeze(1)
 
 
-def load_data(data_dir, outcome, folds, feature_set="expanded"):
-    image = pd.read_parquet(data_dir / f'multimodal_{outcome}_images.parquet')
+def load_data(data_dir, outcome, folds, image_data_dir):
+    image = pd.read_parquet(image_data_dir / f'multimodal_{outcome}_images.parquet')
     study = pd.read_parquet(data_dir / f'multimodal_{outcome}_studies.parquet')
     needed_image = set(KEYS + ['dicom_id', 'image_path', 'split', 'cv_fold', outcome])
     needed_study = set(KEYS + ['split', 'cv_fold', outcome, 'anchor_age', 'gender'])
@@ -171,10 +188,18 @@ def load_data(data_dir, outcome, folds, feature_set="expanded"):
             raise ValueError(f'Image/EHR mismatch: {col}')
     if not study.groupby('subject_id').cv_fold.nunique().eq(1).all():
         raise ValueError('Patient crosses CV folds')
-    feature_cols = expanded_ehr_features(study) if feature_set == 'expanded' else list(EHR_FEATURES)
-    if missing := sorted(set(feature_cols) - set(study.columns)):
-        raise ValueError(f'Missing EHR features: {missing}')
-    study[feature_cols] = study[feature_cols].apply(pd.to_numeric, errors='raise').replace([np.inf, -np.inf], np.nan)
+    feature_cols = ehr_features(data_dir, study)
+    missing_features = sorted(set(feature_cols) - set(study.columns))
+    if missing_features:
+        raise ValueError(f'Missing expected 176 EHR features: {missing_features}')
+    unexpected = sorted(c for c in study.columns if c.startswith('lab_') and
+                        c.endswith(('_mean', '_min', '_max', '_missing')) and c not in feature_cols)
+    if unexpected:
+        raise ValueError(f'Unexpected laboratory features: {unexpected}')
+    if len(feature_cols) != EHR_DIM:
+        raise AssertionError('Expected 176 EHR features')
+    for c in feature_cols: study[c] = pd.to_numeric(study[c], errors='raise')
+    study[feature_cols] = study[feature_cols].replace([np.inf, -np.inf], np.nan)
     return image, study, feature_cols
 
 
@@ -212,11 +237,11 @@ def metric(y, p):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--feature-set', choices=['original', 'expanded'], default='expanded')
     ap.add_argument('--outcome', choices=['pneumonia', 'pneumothorax', 'mortality_48h'], required=True)
-    ap.add_argument('--data-dir', type=Path, required=True)
-    ap.add_argument('--image-checkpoint-dir', type=Path, required=True)
-    ap.add_argument('--output-dir', type=Path, required=True)
+    ap.add_argument('--data-dir', type=Path, default=None)
+    ap.add_argument('--image-data-dir', type=Path, default=None)
+    ap.add_argument('--image-checkpoint-dir', type=Path, default=None)
+    ap.add_argument('--output-dir', type=Path, default=None)
     ap.add_argument('--folds', type=int, default=5)
     ap.add_argument('--epochs', type=int, default=30)
     ap.add_argument('--patience', type=int, default=6)
@@ -227,13 +252,19 @@ def main():
     ap.add_argument('--embedding-cache-dir', type=Path, default=None,
                     help='Optional directory for verified fold-specific study embeddings')
     args = ap.parse_args()
+    repo = Path(__file__).resolve().parents[2]
+    task = "mortality" if args.outcome == "mortality_48h" else "diagnosis"
+    args.data_dir = args.data_dir or repo / "derived/v2" / task
+    args.image_checkpoint_dir = args.image_checkpoint_dir or repo / "outputs/shared/image_only" / args.outcome
+    args.output_dir = args.output_dir or repo / "outputs/v2/early_fusion" / args.outcome
+    args.image_data_dir = args.image_data_dir or repo / "derived/v1" / task
     if args.folds < 2 or args.epochs < 1 or args.patience < 1:
         ap.error('folds>=2, epochs>=1, and patience>=1 are required')
     args.output_dir.mkdir(parents=True, exist_ok=True)
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-    image, studies, features = load_data(args.data_dir, args.outcome, args.folds, args.feature_set)
+    image, studies, features = load_data(args.data_dir, args.outcome, args.folds, args.image_data_dir)
     (args.output_dir / 'feature_names.json').write_text(json.dumps(features, indent=2))
-    image_path = args.data_dir / f'multimodal_{args.outcome}_images.parquet'
+    image_path = args.image_data_dir / f'multimodal_{args.outcome}_images.parquet'
     study_path = args.data_dir / f'multimodal_{args.outcome}_studies.parquet'
     manifest_hash = image_manifest_hash(image)
     input_hashes = {'image_parquet_sha256': sha256_file(image_path),
@@ -274,8 +305,8 @@ def main():
         ehr_va = scaler.transform(imputer.transform(val[features])).astype(np.float32)
         joblib.dump({'imputer': imputer, 'scaler': scaler, 'features': features},
                     args.output_dir / f'fold_{fold}_ehr_preprocessor.joblib')
-        img_tr = train[emb_cols].to_numpy(dtype=np.float32, copy=True)
-        img_va = val[emb_cols].to_numpy(dtype=np.float32, copy=True)
+        img_tr = train[emb_cols].to_numpy(dtype=np.float32)
+        img_va = val[emb_cols].to_numpy(dtype=np.float32)
         y_tr = train[args.outcome].to_numpy(dtype=np.float32)
         y_va = val[args.outcome].to_numpy(dtype=np.float32)
         train_ds = TensorDataset(torch.from_numpy(img_tr), torch.from_numpy(ehr_tr), torch.from_numpy(y_tr))

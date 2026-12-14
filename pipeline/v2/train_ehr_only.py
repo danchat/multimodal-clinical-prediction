@@ -10,8 +10,8 @@ from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 from xgboost import XGBClassifier
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "v1"))
-from train_ehr_only import BASELINE_FEATURES, load_cohort, metrics, get_xgb_params, sha256_file
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from pipeline.v1.train_ehr_only import BASELINE_FEATURES, load_cohort, metrics, get_xgb_params, sha256_file
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

@@ -98,9 +98,9 @@ def evaluate(model, image, ehr, batch_size, device):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--outcome', choices=['pneumonia', 'pneumothorax', 'mortality_48h'], required=True)
-    parser.add_argument('--data-dir', type=Path, required=True)
-    parser.add_argument('--image-checkpoint-dir', type=Path, required=True)
-    parser.add_argument('--output-dir', type=Path, required=True)
+    parser.add_argument('--data-dir', type=Path, default=None)
+    parser.add_argument('--image-checkpoint-dir', type=Path, default=None)
+    parser.add_argument('--output-dir', type=Path, default=None)
     parser.add_argument('--embedding-cache-dir', type=Path, default=None)
     parser.add_argument('--folds', type=int, default=5)
     parser.add_argument('--epochs', type=int, default=60)
@@ -113,6 +113,11 @@ def main():
     parser.add_argument('--ehr-loss-weight', type=float, default=0.1)
     parser.add_argument('--joint-loss-weight', type=float, default=0.8)
     args = parser.parse_args()
+    repo = Path(__file__).resolve().parents[2]
+    task = "mortality" if args.outcome == "mortality_48h" else "diagnosis"
+    args.data_dir = args.data_dir or repo / "derived/v1" / task
+    args.image_checkpoint_dir = args.image_checkpoint_dir or repo / "outputs/shared/image_only" / args.outcome
+    args.output_dir = args.output_dir or repo / "outputs/v1/tri_branch" / args.outcome
     if args.folds < 2 or args.epochs < 1 or args.patience < 1 or args.batch_size < 1:
         parser.error('folds>=2, epochs>=1, patience>=1, batch-size>=1 required')
     if args.lr <= 0 or args.workers < 0:

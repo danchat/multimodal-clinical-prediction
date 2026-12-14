@@ -222,9 +222,9 @@ def metric(y, p):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--outcome', choices=['pneumonia', 'pneumothorax', 'mortality_48h'], required=True)
-    ap.add_argument('--data-dir', type=Path, required=True)
-    ap.add_argument('--image-checkpoint-dir', type=Path, required=True)
-    ap.add_argument('--output-dir', type=Path, required=True)
+    ap.add_argument('--data-dir', type=Path, default=None)
+    ap.add_argument('--image-checkpoint-dir', type=Path, default=None)
+    ap.add_argument('--output-dir', type=Path, default=None)
     ap.add_argument('--folds', type=int, default=5)
     ap.add_argument('--epochs', type=int, default=30)
     ap.add_argument('--patience', type=int, default=6)
@@ -235,6 +235,11 @@ def main():
     ap.add_argument('--embedding-cache-dir', type=Path, default=None,
                     help='Optional directory for verified fold-specific study embeddings')
     args = ap.parse_args()
+    repo = Path(__file__).resolve().parents[2]
+    task = "mortality" if args.outcome == "mortality_48h" else "diagnosis"
+    args.data_dir = args.data_dir or repo / "derived/v1" / task
+    args.image_checkpoint_dir = args.image_checkpoint_dir or repo / "outputs/shared/image_only" / args.outcome
+    args.output_dir = args.output_dir or repo / "outputs/v1/early_fusion" / args.outcome
     if args.folds < 2 or args.epochs < 1 or args.patience < 1:
         ap.error('folds>=2, epochs>=1, and patience>=1 are required')
     args.output_dir.mkdir(parents=True, exist_ok=True)

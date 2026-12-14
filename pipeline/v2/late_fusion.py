@@ -3,16 +3,14 @@
 
 No models are trained here. This script combines existing out-of-fold (OOF)
 predictions using a pre-specified weight. The official test set is not used.
-Expanded EHR is used by default. Match --feature-set and --config to the
-XGBoost run. --ehr-dir is the EHR training output root.
 
 Examples:
-  python late_fusion.py --outcome pneumonia \
+  python train_late_fusion.py --outcome pneumonia \
     --image-dir outputs/resnet50_pneumonia \
     --ehr-dir outputs/xgboost_pneumonia \
     --config tuned --output-dir outputs/late_fusion_pneumonia
 
-  python late_fusion.py --outcome pneumothorax \
+  python train_late_fusion.py --outcome pneumothorax \
     --image-dir outputs/resnet50_pneumothorax \
     --ehr-dir outputs/xgboost_pneumothorax \
     --config baseline --image-weight 0.5 \
@@ -44,19 +42,19 @@ KEYS = ["subject_id", "study_id"]
 def arguments():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--outcome", choices=["pneumonia", "pneumothorax", "mortality_48h"], required=True)
-    parser.add_argument("--image-dir", type=Path, required=True)
-    parser.add_argument("--ehr-dir", type=Path, required=True,
-                        help="EHR output root passed to train_ehr_only.py")
-    parser.add_argument("--feature-set", choices=["original", "missingness", "expanded"], default="expanded")
-    parser.add_argument("--config", choices=["baseline", "tuned", "regularized"])
+    parser.add_argument("--image-dir", type=Path, default=None)
+    parser.add_argument("--ehr-dir", type=Path, default=None,
+                        help="Parent EHR output directory containing baseline/ and tuned/")
+    parser.add_argument("--config", choices=["regularized"], default="regularized")
     parser.add_argument("--image-weight", type=float, default=0.5,
                         help="Pre-specified weight for image probabilities, between 0 and 1")
-    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, default=None)
     parser.add_argument("--n-folds", type=int, default=5)
     args = parser.parse_args()
-    args.config = args.config or ("baseline" if args.outcome == "mortality_48h" else "tuned")
-    if args.outcome == "mortality_48h" and args.config == "tuned":
-        parser.error("Mortality supports baseline or regularized parameters")
+    repo = Path(__file__).resolve().parents[2]
+    args.image_dir = args.image_dir or repo / "outputs/shared/image_only" / args.outcome
+    args.ehr_dir = args.ehr_dir or repo / "outputs/v2/ehr_only" / args.outcome / "expanded"
+    args.output_dir = args.output_dir or repo / "outputs/v2/late_fusion" / args.outcome
     return args
 
 
@@ -109,8 +107,7 @@ def main():
         raise ValueError("--n-folds must be at least 2")
 
     image_path = args.image_dir / "oof_study_predictions.csv"
-    ehr_dir = args.ehr_dir if args.feature_set == "original" else args.ehr_dir / args.feature_set
-    ehr_path = ehr_dir / args.config / "oof_study_predictions.csv"
+    ehr_path = args.ehr_dir / args.config / "oof_study_predictions.csv"
     image = load_predictions(image_path, "image", args.outcome)
     ehr = load_predictions(ehr_path, "ehr", args.outcome)
 
@@ -150,7 +147,6 @@ def main():
     summary = {
         "outcome": args.outcome,
         "ehr_config": args.config,
-        "ehr_feature_set": args.feature_set,
         "image_weight": alpha,
         "ehr_weight": 1 - alpha,
         "fusion_method": "fixed_weight_probability_average",
@@ -165,8 +161,7 @@ def main():
         },
         "caution": "OOF comparisons are developmental; tuning weights on these OOF labels requires separate evaluation.",
     }
-    output = args.output_dir if args.feature_set == "original" else args.output_dir / args.feature_set
-    output /= args.config
+    output = args.output_dir / args.config
     output.mkdir(parents=True, exist_ok=True)
     joined.to_csv(output / "oof_study_predictions.csv", index=False)
     pd.DataFrame(fold_rows).to_csv(output / "fold_metrics.csv", index=False)

@@ -42,15 +42,21 @@ KEYS = ["subject_id", "study_id"]
 def arguments():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--outcome", choices=["pneumonia", "pneumothorax", "mortality_48h"], required=True)
-    parser.add_argument("--image-dir", type=Path, required=True)
-    parser.add_argument("--ehr-dir", type=Path, required=True,
+    parser.add_argument("--image-dir", type=Path, default=None)
+    parser.add_argument("--ehr-dir", type=Path, default=None,
                         help="Parent EHR output directory containing baseline/ and tuned/")
-    parser.add_argument("--config", choices=["baseline", "tuned"], default="tuned")
+    parser.add_argument("--config", choices=["baseline", "tuned"], default=None)
     parser.add_argument("--image-weight", type=float, default=0.5,
                         help="Pre-specified weight for image probabilities, between 0 and 1")
-    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, default=None)
     parser.add_argument("--n-folds", type=int, default=5)
-    return parser.parse_args()
+    args = parser.parse_args()
+    repo = Path(__file__).resolve().parents[2]
+    args.image_dir = args.image_dir or repo / "outputs/shared/image_only" / args.outcome
+    args.ehr_dir = args.ehr_dir or repo / "outputs/v1/ehr_only" / args.outcome
+    args.output_dir = args.output_dir or repo / "outputs/v1/late_fusion" / args.outcome
+    args.config = args.config or ("baseline" if args.outcome == "mortality_48h" else "tuned")
+    return args
 
 
 def load_predictions(path: Path, modality: str, outcome: str) -> pd.DataFrame:
