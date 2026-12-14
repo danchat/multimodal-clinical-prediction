@@ -42,7 +42,7 @@ def build_mortality_folds(studies, n_splits, seed):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--root', type=Path, default=Path('/nfs/turbo/si-acastel/mimic-project'))
+    p.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[2])
     p.add_argument('--ehr-dir', type=Path, default=None, help='Directory produced by build_ehr_features.py')
     p.add_argument('--splits', type=Path, default=None)
     p.add_argument('--images-root', type=Path, default=None, help='Root containing pXX/pSUBJECT/sSTUDY/DICOM.jpg')
@@ -55,9 +55,9 @@ def main():
         p.error('--n-splits must be at least 2')
 
     cxr = args.root / 'data_raw/mimic-cxr-jpg_2_1_0_gcs'
-    ehr_dir = args.ehr_dir or args.root / 'derived/multimodal'
-    out = args.output_dir or args.root / 'derived/mortality'
-    if out.resolve() == ehr_dir.resolve() or out.resolve() == (args.root / 'derived/multimodal').resolve():
+    ehr_dir = args.ehr_dir or Path(__file__).resolve().parents[2] / 'derived/v1/ehr'
+    out = args.output_dir or Path(__file__).resolve().parents[2] / 'derived/v1/mortality'
+    if out.resolve() == ehr_dir.resolve() or out.resolve() == (Path(__file__).resolve().parents[2] / 'derived/v1/ehr').resolve():
         p.error('Mortality output must be separate from diagnostic/EHR directory')
     split_path = args.splits or cxr / 'mimic-cxr-2.0.0-split.csv.gz'
     images_root = args.images_root or cxr / 'files'

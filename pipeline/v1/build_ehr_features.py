@@ -239,7 +239,7 @@ def build_features(links, patients_path, labevents_path, window_hours, chunksize
         result[f'lab_{item}_missing'] = result[f'lab_{item}_mean'].isna().astype('int8')
     result['any_lab_available'] = result[[f'lab_{item}_mean' for item in TOP_LABS]].notna().any(axis=1).astype('int8')
     columns = ['subject_id', 'study_id', 'hadm_id', 'study_datetime', 'study_datetime_max',
-               'n_images', 'timestamp_span_minutes', 'admittime', 'dischtime',
+               'n_images', 'timestamp_span_minutes', 'admittime',
                'hours_since_admission', 'gender', 'anchor_age']
     result = result[columns + lab_features + missing_features + ['any_lab_available', 'mortality_48h']]
     if len(result) != len(links):
@@ -250,7 +250,7 @@ def build_features(links, patients_path, labevents_path, window_hours, chunksize
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--root', type=Path, default=Path('/nfs/turbo/si-acastel/mimic-project'))
+    p.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[2])
     p.add_argument('--out-dir', type=Path, default=None)
     p.add_argument('--window-hours', type=float, default=24.0)
     p.add_argument('--chunksize', type=int, default=1_000_000)
@@ -261,7 +261,7 @@ def main():
     root = args.root.expanduser()
     cxr_root = root / 'data_raw/mimic-cxr-jpg_2_1_0_gcs'
     hosp_root = root / 'data_raw/mimiciv_3_1/physionet.org/files/mimiciv/3.1/hosp'
-    out = args.out_dir or root / 'derived/multimodal'
+    out = args.out_dir or Path(__file__).resolve().parents[2] / 'derived/v1/ehr'
     paths = {
         'features': out / 'ehr_study_features.parquet',
         'audit': out / 'study_link_audit.parquet',
