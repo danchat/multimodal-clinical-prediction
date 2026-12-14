@@ -2,8 +2,6 @@
 
 ## Overview
 
-Developed as part of the University of Michigan School of Information's Master of Applied Data Science (MADS) capstone, this project explores how multimodal AI can support clinical diagnosis and prognosis by combining chest X-ray (CXR) images with electronic health record (EHR) data.
-
 This Streamlit prototype illustrates how multimodal predictions and model explainability could be integrated into a clinician-facing decision support tool. The underlying research explores tri-branch neural fusion (TNF); this public application uses simulated outputs rather than executing trained models.
 
 ## Features
