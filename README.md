@@ -87,7 +87,7 @@ explainability outputs are excluded from this repository.
 |   └── race_mappings/
 ├── pipeline/
 │   └── v1/
-│   └── v1/
+│   └── v2/
 ├── tests/
 ├── visuals/
 
