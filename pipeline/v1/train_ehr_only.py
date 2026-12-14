@@ -54,15 +54,23 @@ def sha256_file(path: Path) -> str:
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-dir", type=Path, default=Path("derived/multimodal"))
+    parser.add_argument("--data-dir", type=Path, default=None)
     parser.add_argument("--outcome", choices=OUTCOMES, required=True)
-    parser.add_argument("--config", choices=("baseline", "tuned"), default="tuned",
+    parser.add_argument("--config", choices=("baseline", "tuned"), default=None,
                         help="Milestone II baseline or outcome-specific tuned XGBoost parameters")
-    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--n-folds", type=int, default=5)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--n-jobs", type=int, default=8)
-    return parser.parse_args()
+    args = parser.parse_args()
+    repo = Path(__file__).resolve().parents[2]
+    task = "mortality" if args.outcome == "mortality_48h" else "diagnosis"
+    args.data_dir = args.data_dir or repo / "derived/v1" / task
+    args.output_dir = args.output_dir or repo / "outputs/v1/ehr_only" / args.outcome
+    args.config = args.config or ("baseline" if task == "mortality" else "tuned")
+    if task == "mortality" and args.config == "tuned":
+        parser.error("Mortality V1 uses the baseline configuration")
+    return args
 
 
 def load_cohort(path: Path, outcome: str, n_folds: int):

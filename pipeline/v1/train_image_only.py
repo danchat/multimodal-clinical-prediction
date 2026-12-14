@@ -143,9 +143,9 @@ def study_predictions(image_preds, aggregation='mean'):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--data-dir', type=Path, required=True)
+    parser.add_argument('--data-dir', type=Path)
     parser.add_argument('--outcome', choices=OUTCOMES, required=True)
-    parser.add_argument('--output-dir', type=Path, required=True)
+    parser.add_argument('--output-dir', type=Path)
     parser.add_argument('--epochs', type=int, default=3)
     parser.add_argument('--batch-size', type=int, default=32)
     parser.add_argument('--workers', type=int, default=4)
@@ -158,6 +158,10 @@ def main():
     parser.add_argument('--study-aggregation', choices=['mean'], default='mean',
                         help='How to pool multiple image probabilities per study (default: mean)')
     args = parser.parse_args()
+    repo = Path(__file__).resolve().parents[2]
+    task = "mortality" if args.outcome == "mortality_48h" else "diagnosis"
+    args.data_dir = args.data_dir or repo / "derived/v1" / task
+    args.output_dir = args.output_dir or repo / "outputs/shared/image_only" / args.outcome
     if args.epochs < 1 or args.folds < 2:
         parser.error('--epochs must be >=1 and --folds must be >=2')
     seed_everything(args.seed)
