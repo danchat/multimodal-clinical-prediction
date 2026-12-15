@@ -90,6 +90,7 @@ explainability outputs are excluded from this repository.
 │   └── v2/
 ├── tests/
 ├── visuals/
+├── Streamlit-app/
 
 ```
 
@@ -243,6 +244,11 @@ Run in this order:
 - plot_fairness_evaluation.py
 
 Current results run on Version 2 models from 12/10/2026.
+
+## Clinician-Facing Application
+
+This Streamlit prototype illustrates how multimodal predictions and model explainability could be integrated into a clinician-facing decision support tool. 
+The underlying research explores tri-branch neural fusion (TNF); this public application uses simulated outputs rather than executing trained models.
 
 ## Data Privacy and Responsible Use
 
