@@ -24,6 +24,7 @@ The project investigates clinical prediction tasks:
 |---|---|---|
 | Pneumonia | Diagnosis | Binary classification |
 | 48-hour mortality | Prognosis | Binary classification |
+| Pneumothorax | Diagnosis | Binary classification |
 
 ## Model Architectures
 
@@ -157,6 +158,15 @@ package versions from the experimental environment.
 The environment specification has not yet been independently
 validated on a clean computing environment.
 
+### Environment and Dependency Files
+The repository provides three complementary environment specification files:
+| File | Purpose | 
+|---|---|
+| environment.yml | Base Conda environment configuration for setting up the research environment. |
+| requirements.txt | Version-pinned direct Python dependencies required by the research pipeline, excluding hardware-specific PyTorch installations. |
+| requirements-frozen.txt | Complete record of installed Python package versions from the final experimental environment, including transitive dependencies and GPU-related packages. |
+
+
 ## Computing Infrastructure
 
 The project uses University of Michigan Advanced Research
@@ -232,8 +242,9 @@ with the repository.
 
 ## Fairness Analysis
 
-The project includes a post-hoc, exploratory fairness analysis across racial groups to inform future work.
+The project includes a post-hoc, exploratory fairness analysis across demographics groups to inform future work.
 
+### Racial and Ethnic Fairness
 Scripts in the fairness analysis folder use MIMIC-IV admissions records, study-level parquets, and OOF predictions
 to merge patients with racial groups and compare evaluation metrics between white, black, Asian, and Hispanic/Latino patients.
 
@@ -244,6 +255,21 @@ Run in this order:
 - plot_fairness_evaluation.py
 
 Current results run on Version 2 models from 12/10/2026.
+
+### Age and Recorded Sex Fairness
+The evaluate_age_sex.py script evaluates demographic subgroup performance across all five model architectures and both experimental pipeline versions.
+
+The analysis supports pneumonia classification, pneumothorax classification, and 48-hour mortality prediction using development-cohort OOF predictions and held-out test predictions.
+
+Generated outputs include:
+-Demographic subgroup cohort characteristics and outcome prevalence.
+-Subgroup-level predictive performance metrics.
+=Patient-level bootstrap confidence intervals.
+-Maximum performance gaps across demographic groups.
+-Comparisons between experimental pipeline versions.
+-Subgroup performance visualizations.
+
+Corresponding SLURM job configurations are provided in fairness_analysis/jobs/.
 
 ## Clinician-Facing Application
 
@@ -269,6 +295,12 @@ validated or intended for clinical decision-making.
 
 **Version 2** Uploaded on 12/6/2026 `pipeline/v2`
 - Expanded EHR features from 43 to 176. Includes lab measurement summaries and ICU vital signs.
+
+**Final Repository Consolidation** Uploaded on 12/14/2026
+-Organized original and expanded experimental pipelines.
+-Consolidated shared evaluation and environment configuration scripts.
+-Removed redundant experimental scripts.
+
 
 ## Project Status
 
